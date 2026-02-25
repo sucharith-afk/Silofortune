@@ -1,0 +1,43 @@
+name: Deploy — Main Site (silofortune.com)
+
+on:
+  push:
+    branches:
+      - main-site
+
+jobs:
+  deploy:
+    name: Deploy Main Site Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r silo_fortune_main/backend/requirements.txt
+
+      - name: Create .env file
+        run: |
+          cat > silo_fortune_main/.env <<EOF
+          DATABASE_URL=${{ secrets.DATABASE_URL }}
+          SECRET_KEY=${{ secrets.SECRET_KEY }}
+          JWT_ALGORITHM=RS256
+          ACCESS_TOKEN_EXPIRE_MINUTES=30
+          ALLOWED_ORIGINS=https://silofortune.com
+          API_BASE_URL=${{ secrets.MAIN_API_BASE_URL }}
+          PORT=8001
+          UPLOADS_DIR=uploads
+          GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
+          EOF
+
+      - name: Deploy (via SSH / Render webhook / Railway)
+        # Replace with your deployment method:
+        # Option A — Render: curl a deploy webhook
+        # Option B — SSH: ssh user@host "cd /app && git pull && systemctl restart silo-main"
+        run: echo "Add your deploy step here (Render/Railway/VPS)"

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Positions – Silo Fortune Careers</title>
+    <meta name="description"
+        content="Browse all open job positions at Silo Fortune. Filter by category, type, and experience level to find your perfect role." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="https://silofortune.com" class="nav-back-btn" title="Back to main site">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                silofortune.com
+            </a>
+            <a href="index.html" class="navbar-brand">
+                🌾 Silo Fortune <span class="brand-dot">·</span><span class="brand-sub">Careers</span>
+            </a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html" class="active">Open Positions</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li id="authNavItem"><a href="login.html" class="nav-btn">Login</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <h1>Current Openings</h1>
+        <p>Join our team and help revolutionize sustainable agriculture with cutting-edge technology.</p>
+        <div class="search-wrap">
+            <input type="text" id="searchInput" class="search-input"
+                placeholder="Search by title, department, or keywords…" />
+        </div>
+    </div>
+
+    <!-- JOBS LAYOUT -->
+    <div class="jobs-wrapper">
+
+        <!-- FILTERS PANEL -->
+        <aside class="filters-panel">
+            <div class="filters-panel-header">
+                <h3>⚙ Filters</h3>
+                <button class="clear-btn" onclick="clearFilters()">Clear all</button>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Category</label>
+                <select id="categoryFilter" class="filter-select">
+                    <option value="All">All Categories</option>
+                    <option value="Developers">Developers</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Sales">Sales</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Job Type</label>
+                <select id="typeFilter" class="filter-select">
+                    <option value="All">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label class="filter-label">Experience Level</label>
+                <select id="experienceFilter" class="filter-select">
+                    <option value="All">Any Experience</option>
+                    <option value="Fresher">Fresher (0–1 yrs)</option>
+                    <option value="Junior">Junior (1–3 yrs)</option>
+                    <option value="Mid-Level">Mid-Level (3–5 yrs)</option>
+                    <option value="Senior">Senior (5+ yrs)</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- JOBS MAIN -->
+        <div class="jobs-main">
+            <div class="jobs-toolbar">
+                <div class="jobs-count-label" id="jobsCount">Loading…</div>
+            </div>
+
+            <div id="jobsContainer">
+                <div class="spinner-wrap">
+                    <div class="spinner"></div>
+                    <p style="color:var(--gray-400); font-size:0.9rem;">Finding opportunities…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Silo Fortune Pvt Ltd. All rights reserved.
+            &nbsp;|&nbsp; <a href="https://silofortune.com">silofortune.com</a>
+        </p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="careers.js"></script>
+    <script>
+        let allJobs = [];
+
+        async function loadJobs() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/jobs`);
+                if (res.ok) {
+                    allJobs = await res.json();
+                    renderJobs(allJobs);
+                } else {
+                    document.getElementById('jobsContainer').innerHTML =
+                        `<div class="jobs-empty"><div class="jobs-empty-icon">⚠️</div><h3>Failed to load jobs</h3><p>Please try again later.</p></div>`;
+                    document.getElementById('jobsCount').textContent = '0 Positions';
+                }
+            } catch (e) {
+                document.getElementById('jobsContainer').innerHTML =
+                    `<div class="jobs-empty"><div class="jobs-empty-icon">🔌</div><h3>Could not connect</h3><p>Check your connection or try again.</p></div>`;
+                document.getElementById('jobsCount').textContent = '0 Positions';
+            }
+        }
+
+        function formatExperience(exp) {
+            if (!exp) return '';
+            const map = {
+                fresher: 'Fresher (0–1 yrs)',
+                junior: 'Junior (1–3 yrs)',
+                'mid-level': 'Mid-Level (3–5 yrs)',
+                senior: 'Senior (5+ yrs)'
+            };
+            return map[exp.toLowerCase()] || exp;
+        }
+
+        function renderJobs(jobs) {
+            const container = document.getElementById('jobsContainer');
+            const countEl = document.getElementById('jobsCount');
+            const n = jobs.length;
+            countEl.innerHTML = `<span>${n}</span> Position${n !== 1 ? 's' : ''} Found`;
+
+            if (n === 0) {
+                container.innerHTML = `
+                    <div class="jobs-empty">
+                        <div class="jobs-empty-icon">🔍</div>
+                        <h3>No jobs found</h3>
+                        <p>Try adjusting your search terms or filters.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = jobs.map(job => `
+                <div class="job-card">
+                    <div class="job-info">
+                        <div class="job-title-row">
+                            <span class="job-title">${job.title}</span>
+                            ${job.department ? `<span class="badge badge-green">${job.department}</span>` : ''}
+                            ${job.category ? `<span class="badge badge-purple">${job.category}</span>` : ''}
+                            ${job.type ? `<span class="badge badge-blue">${job.type}</span>` : ''}
+                        </div>
+                        <div class="job-meta">
+                            ${job.location ? `<span class="job-meta-item">📍 ${job.location}</span>` : ''}
+                            ${job.experience ? `<span class="job-meta-item">⏳ ${formatExperience(job.experience)}</span>` : ''}
+                            ${job.salary_range ? `<span class="job-meta-item">💰 ${job.salary_range}</span>` : ''}
+                        </div>
+                    </div>
+                    <a href="apply.html?job_id=${job.id}&title=${encodeURIComponent(job.title)}&dept=${encodeURIComponent(job.department || '')}&type=${encodeURIComponent(job.type || '')}" class="btn btn-dark">
+                        Apply Now →
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function filterJobs() {
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const category = document.getElementById('categoryFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const experience = document.getElementById('experienceFilter').value;
+
+            const filtered = allJobs.filter(j => {
+                const matchSearch = !search ||
+                    j.title.toLowerCase().includes(search) ||
+                    (j.description || '').toLowerCase().includes(search) ||
+                    (j.department || '').toLowerCase().includes(search);
+                const matchCat = category === 'All' || j.category === category;
+                const matchType = type === 'All' || j.type === type;
+                const matchExp = experience === 'All' || j.experience === experience;
+                return matchSearch && matchCat && matchType && matchExp;
+            });
+            renderJobs(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = 'All';
+            document.getElementById('typeFilter').value = 'All';
+            document.getElementById('experienceFilter').value = 'All';
+            renderJobs(allJobs);
+        }
+
+        let debounceTimer;
+        document.getElementById('searchInput').addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(filterJobs, 280);
+        });
+
+        ['categoryFilter', 'typeFilter', 'experienceFilter'].forEach(id => {
+            document.getElementById(id).addEventListener('change', filterJobs);
+        });
+
+        loadJobs();
+    </script>
+</body>
+
+</html>

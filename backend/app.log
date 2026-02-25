@@ -89,3 +89,153 @@ AttributeError: module 'bcrypt' has no attribute '__about__'
 2026-02-13 15:15:15,162 [INFO] Successful login for user: admin@silofortune.com
 2026-02-13 15:47:56,860 [INFO] Login attempt for user: admin@silofortune.com
 2026-02-13 15:47:57,094 [INFO] Successful login for user: admin@silofortune.com
+2026-02-16 16:38:56,986 [INFO] Login attempt for user: admin@silofortune.com
+2026-02-16 16:38:57,223 [INFO] Successful login for user: admin@silofortune.com
+2026-02-16 17:30:27,278 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:37:06,069 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:37:06,079 [WARNING] Registration failed - Email already exists: test_user_rbac@example.com
+2026-02-16 17:37:41,398 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:37:41,406 [WARNING] Registration failed - Email already exists: test_user_rbac@example.com
+2026-02-16 17:38:49,927 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:38:49,929 [WARNING] Registration failed - Email already exists: test_user_rbac@example.com
+2026-02-16 17:40:40,615 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:40:40,622 [WARNING] Registration failed - Email already exists: test_user_rbac@example.com
+2026-02-16 17:41:49,399 [INFO] Registration attempt for email: test_user_rbac@example.com
+2026-02-16 17:41:49,401 [WARNING] Registration failed - Email already exists: test_user_rbac@example.com
+2026-02-16 17:44:00,044 [INFO] Registration attempt for email: test_user_c01c77a3-8ad2-4a58-b836-1845dc67029f@example.com
+2026-02-16 17:45:07,116 [INFO] Registration attempt for email: test_user_d2d6435d-ee70-4f25-937a-1f0240cc79d6@example.com
+2026-02-16 17:45:56,436 [INFO] Registration attempt for email: test_user_2effa37a-ca15-416e-b80b-10e0130161f9@example.com
+2026-02-16 17:46:56,186 [INFO] Registration attempt for email: test_user_0c862b01-63d3-4983-8999-78efdc910553@example.com
+2026-02-16 17:48:33,668 [INFO] Registration attempt for email: test_user_f5c467ab-a1d3-4d9b-9535-9341a4f8bc99@example.com
+2026-02-16 17:49:45,828 [INFO] Registration attempt for email: test_user_c3f950a5-d497-4efc-a8ed-e7e51a23eb8a@example.com
+2026-02-17 11:20:16,124 [INFO] Registration attempt for email: test_user_0ced02c9-ea5a-445d-9bda-a4b3c63383fd@example.com
+2026-02-17 11:22:44,796 [INFO] Registration attempt for email: test_user_cf5438e1-f33c-4e74-8f94-5e968339c321@example.com
+2026-02-17 11:23:24,134 [INFO] Registration attempt for email: test_user_020fb339-febd-405a-bdb9-5abaf37a2dd5@example.com
+2026-02-17 11:28:53,966 [INFO] Registration attempt for email: test_user_8a8310a1-466d-48ab-a3b6-903247052c1b@example.com
+2026-02-17 11:31:10,302 [INFO] Registration attempt for email: test_user_4dd94904-d318-4711-8245-c9ee8c8b60e8@example.com
+2026-02-17 11:32:14,773 [INFO] Registration attempt for email: test_user_99274eee-61fe-4a72-96f1-8ed7b92a6bb5@example.com
+2026-02-17 11:40:00,588 [INFO] Registration attempt for email: test_user_aa7397d0-0337-4704-9359-07e5e448a8d7@example.com
+2026-02-17 11:41:47,935 [INFO] Registration attempt for email: test_user_246fd217-47a8-4ef0-accd-1bd73c3d5242@example.com
+2026-02-17 12:01:05,459 [INFO] Registration attempt for email: hi@gmail.com
+2026-02-18 11:41:16,291 [INFO] Registration attempt for email: test_user_e961875c-07ad-4500-84e2-21daf899decf@example.com
+2026-02-18 16:58:06,273 [INFO] Registration attempt for email: test_user_8a526104-74af-45e7-9f9a-91e37af9ae16@example.com
+2026-02-19 10:37:04,730 [INFO] Registration attempt for email: test_user_2d2f8c9d-4557-48a5-ace5-0c68de590a54@example.com
+2026-02-19 10:37:43,169 [INFO] Registration attempt for email: test_user_6830b263-f17e-4b2c-ac75-f1fe32ab0712@example.com
+2026-02-20 12:59:21,678 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:01:12,706 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:02:17,456 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:35:39,609 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:35:39,609 [INFO] Mounting Careers Admin app from careers_admin/build
+2026-02-20 13:38:18,342 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:38:18,342 [INFO] Mounting Careers Admin app from careers_admin/build
+2026-02-20 13:41:07,063 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:41:07,063 [INFO] Mounting Careers Admin app from careers_admin/build
+2026-02-20 13:45:09,913 [INFO] Mounting Careers app from careers_frontend/build
+2026-02-20 13:45:09,914 [INFO] Mounting Careers Admin app from careers_admin/build
+2026-02-20 14:10:30,486 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-20 14:10:30,486 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-20 14:12:18,151 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-20 14:12:18,151 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-20 15:37:14,379 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-20 15:37:14,380 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-20 15:40:05,916 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-20 15:40:05,916 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:31:44,345 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:31:44,346 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:36:16,457 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:36:16,458 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:36:24,880 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:36:24,880 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:36:35,388 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:36:35,388 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:37:01,478 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:37:01,479 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:37:19,748 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:37:19,749 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:37:27,336 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:37:27,338 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,938 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,940 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,941 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,944 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,946 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,947 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,948 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,949 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,956 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,958 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:05,963 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:05,965 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:44:36,547 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:44:36,547 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:45:02,900 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:45:02,902 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:46:07,967 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:46:07,969 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:46:08,094 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:46:08,096 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:46:08,106 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:46:08,108 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:46:08,114 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:46:08,116 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 11:57:01,209 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 11:57:01,210 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:34:31,333 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:34:31,334 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:37:32,679 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:37:32,681 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:37:39,864 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:37:39,865 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:37:43,847 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:37:43,848 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:37:56,910 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:37:56,911 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:00,157 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:00,158 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:09,450 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:09,452 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:24,957 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:24,958 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:34,183 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:34,184 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:39,851 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:39,853 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:39:42,454 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build
+2026-02-23 12:39:42,456 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build
+2026-02-23 12:42:48,172 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build at root
+2026-02-23 12:43:06,417 [INFO] Mounting Careers Admin app from C:\Users\Think\Desktop\silo_fortune_web\careers_admin\build at root
+2026-02-23 12:52:39,942 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build at root
+2026-02-23 12:59:55,094 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build at root
+2026-02-23 12:59:55,291 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\careers_frontend\build at root
+2026-02-23 13:11:21,018 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers\careers_frontend\build
+2026-02-23 13:14:57,908 [INFO] Mounting Careers app from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers\careers_frontend\build
+2026-02-23 13:24:17,147 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 13:24:17,227 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:23:18,062 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:25:45,304 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:26:32,336 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:28:13,315 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:30:21,128 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:36:57,752 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:45:02,854 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:46:14,237 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:50:00,253 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 16:51:33,129 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-23 17:25:33,300 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 11:28:56,722 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:12:41,675 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:17:41,905 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:21:39,992 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:40:04,246 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:45:14,976 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:47:45,806 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 12:49:29,695 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 16:34:11,322 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 16:39:11,618 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 17:15:43,605 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 17:15:59,510 [INFO] Serving /assets from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_main\backend\..\assets\assets
+2026-02-24 17:43:55,791 [INFO] Serving /assets from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_main\backend\..\assets\assets
+2026-02-24 17:43:55,874 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 17:48:56,081 [INFO] Serving /assets from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_main\backend\..\assets\assets
+2026-02-24 17:48:56,176 [INFO] Mounting Careers site from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_careers
+2026-02-24 17:53:29,673 [INFO] Serving /assets from C:\Users\Think\Desktop\silo_fortune_web\silo_fortune_main\backend\..\assets\assets

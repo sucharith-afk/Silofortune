@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events – Silo Fortune Careers</title>
+    <meta name="description"
+        content="Upcoming recruitment drives, campus visits, and hackathons at Silo Fortune. Find an event near you." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="https://silofortune.com" class="nav-back-btn" title="Back to main site">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                silofortune.com
+            </a>
+            <a href="index.html" class="navbar-brand">
+                🌾 Silo Fortune <span class="brand-dot">·</span><span class="brand-sub">Careers</span>
+            </a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Open Positions</a></li>
+            <li><a href="events.html" class="active">Events</a></li>
+            <li id="authNavItem"><a href="login.html" class="nav-btn">Login</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <h1>Upcoming Events</h1>
+        <p>Recruitment drives, campus visits, hackathons, and more. Find an event near you.</p>
+    </div>
+
+    <!-- EVENTS MAIN -->
+    <div class="events-wrapper">
+        <div class="events-header-row">
+            <h2>📅 Scheduled Events</h2>
+            <span class="events-count-badge" id="eventsCount"></span>
+        </div>
+
+        <div id="eventsContainer">
+            <div class="spinner-wrap">
+                <div class="spinner"></div>
+                <p style="color:var(--gray-400); font-size:0.9rem;">Loading events…</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <h3 class="modal-title" id="modalEventTitle">Register for Event</h3>
+            <p class="modal-sub" id="modalEventSub"></p>
+            <form class="modal-form" id="registerForm">
+                <input type="hidden" id="modalEventId" />
+                <input type="text" id="regName" class="form-input" placeholder="Full Name" required />
+                <input type="email" id="regEmail" class="form-input" placeholder="Email Address" required />
+                <input type="tel" id="regPhone" class="form-input" placeholder="Phone Number" />
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-green" style="flex:1; border-radius:10px; padding:0.8rem;">
+                        Register Now
+                    </button>
+                    <button type="button" class="modal-cancel" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Silo Fortune Pvt Ltd. All rights reserved.
+            &nbsp;|&nbsp; <a href="https://silofortune.com">silofortune.com</a>
+        </p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="careers.js"></script>
+    <script>
+        async function loadEvents() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/events`);
+                if (res.ok) {
+                    const events = await res.json();
+                    renderEvents(events);
+                } else {
+                    document.getElementById('eventsContainer').innerHTML =
+                        `<div class="jobs-empty"><div class="jobs-empty-icon">⚠️</div><h3>Failed to load events</h3><p>Please try again later.</p></div>`;
+                }
+            } catch {
+                document.getElementById('eventsContainer').innerHTML =
+                    `<div class="jobs-empty"><div class="jobs-empty-icon">🔌</div><h3>Could not connect</h3><p>Check your connection or try again.</p></div>`;
+            }
+        }
+
+        function renderEvents(events) {
+            const container = document.getElementById('eventsContainer');
+            const countEl = document.getElementById('eventsCount');
+            countEl.textContent = `${events.length} event${events.length !== 1 ? 's' : ''}`;
+
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <div class="jobs-empty">
+                        <div class="jobs-empty-icon">📅</div>
+                        <h3>No upcoming events</h3>
+                        <p>Check back soon for recruitment drives and campus events.</p>
+                    </div>`;
+                return;
+            }
+
+            const grid = document.createElement('div');
+            grid.className = 'events-grid';
+            grid.innerHTML = events.map(ev => {
+                const date = ev.date
+                    ? new Date(ev.date).toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'long', day: 'numeric' })
+                    : 'TBA';
+                return `
+                <div class="event-card">
+                    <div class="event-card-header">
+                        <div class="event-date-tag">📅 ${date}</div>
+                        <h3>${ev.title}</h3>
+                    </div>
+                    <div class="event-card-body">
+                        <p class="event-card-desc">${ev.description || 'Details coming soon.'}</p>
+                        ${ev.location ? `<div class="event-location">📍 ${ev.location}</div>` : ''}
+                        <button onclick="openModal('${ev.id}', '${ev.title.replace(/'/g, "\\'")}', '${date}')"
+                            class="btn btn-dark btn-sm" style="margin-top:0.25rem;">
+                            Register →
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+            container.innerHTML = '';
+            container.appendChild(grid);
+        }
+
+        function openModal(id, title, date) {
+            document.getElementById('modalEventId').value = id;
+            document.getElementById('modalEventTitle').textContent = `Register: ${title}`;
+            document.getElementById('modalEventSub').textContent = date;
+            document.getElementById('registerModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('registerModal').classList.remove('open');
+            document.getElementById('registerForm').reset();
+            document.body.style.overflow = '';
+        }
+
+        // Close on backdrop click
+        document.getElementById('registerModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('registerModal')) closeModal();
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registering…';
+
+            const payload = {
+                event_id: document.getElementById('modalEventId').value,
+                event_title: document.getElementById('modalEventTitle').textContent.replace('Register: ', ''),
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                ticket_count: "1"
+            };
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/register-event`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                    showToast('Successfully registered for the event! 🎉', 'success');
+                    closeModal();
+                } else {
+                    const data = await res.json();
+                    showToast(data.detail || 'Registration failed. Please try again.', 'error');
+                }
+            } catch {
+                showToast('Server error. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Register Now';
+            }
+        });
+
+        loadEvents();
+    </script>
+</body>
+
+</html>

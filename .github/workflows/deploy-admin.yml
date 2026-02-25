@@ -1,0 +1,51 @@
+name: Deploy — Admin Panel (admin.silofortune.com)
+
+on:
+  push:
+    branches:
+      - admin
+
+jobs:
+  build-react:
+    name: Build Admin React App + Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install & Build careers_admin
+        working-directory: silo_fortune_admin/careers_admin
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: pip install -r silo_fortune_admin/backend/requirements.txt
+
+      - name: Create .env file
+        run: |
+          cat > silo_fortune_admin/.env <<EOF
+          DATABASE_URL=${{ secrets.DATABASE_URL }}
+          SECRET_KEY=${{ secrets.SECRET_KEY }}
+          JWT_ALGORITHM=RS256
+          ACCESS_TOKEN_EXPIRE_MINUTES=30
+          ALLOWED_ORIGINS=https://admin.silofortune.com
+          API_BASE_URL=${{ secrets.ADMIN_API_BASE_URL }}
+          PORT=8003
+          UPLOADS_DIR=uploads
+          GOOGLE_CLIENT_ID=${{ secrets.GOOGLE_CLIENT_ID }}
+          EOF
+
+      - name: Deploy
+        run: echo "Add your deploy step here (Render/Railway/VPS)"

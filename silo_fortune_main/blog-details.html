@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Details | Silo Fortune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            flex-shrink: 0;
+        }
+
+        .blog-detail-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 120px;
+            padding-bottom: 4rem;
+        }
+
+        .blog-detail-container {
+            max-width: 900px;
+            width: 90%;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .back-nav {
+            width: 90%;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-btn:hover {
+            color: var(--color-primary);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .blog-image-large {
+            width: 100%;
+            height: 300px;
+            background-color: var(--color-light);
+            /* Fallback */
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .blog-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .blog-title-large {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .blog-meta-large {
+            display: flex;
+            gap: 2rem;
+            color: var(--color-gray-600);
+            font-size: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .blog-content-full {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--color-text);
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            margin-bottom: 4rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/silo_logo.png" alt="Silo Fortune Logo"
+                    style="height: 50px; width: auto; object-fit: contain;">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="blogs.html" class="nav-link">Back to Blogs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-detail-wrapper">
+        <div class="back-nav">
+            <a href="blogs.html" class="back-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Blogs
+            </a>
+        </div>
+
+        <div class="blog-detail-container">
+            <div id="loading" style="text-align: center; padding: 2rem;">Loading details...</div>
+            <div id="blogContent" style="display: none;">
+
+                <div class="blog-image-large" id="detailImageContainer">
+                    <!-- Image or colored block goes here -->
+                </div>
+
+                <div class="blog-header">
+                    <span id="detailCategory"
+                        style="display: inline-block; background: var(--color-light); color: var(--color-primary); padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Category</span>
+                    <h1 class="blog-title-large" id="detailTitle">Blog Title</h1>
+                    <div class="blog-meta-large">
+                        <span id="detailDate">📅 Date</span>
+                        <span id="detailReadTime">⏱️ Read Time</span>
+                    </div>
+                </div>
+
+                <div class="blog-content-full" id="detailContent">
+                    <!-- Content goes here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-copyright" style="text-align: center;">© 2026 Silo Fortune Pvt Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=8"></script>
+    <script>
+        // Inline script to init detail view since it's a new page
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof fetchBlogDetails === 'function') {
+                fetchBlogDetails();
+            }
+        });
+    </script>
+</body>
+
+</html>

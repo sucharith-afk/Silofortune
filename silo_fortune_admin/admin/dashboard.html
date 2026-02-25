@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silo Fortune - Admin Dashboard</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- ===== ATS PRO STYLES ===== -->
+    <style>
+        /* --- Status Badges --- */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .sts-applied {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .sts-tech_round {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .sts-hr_round {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .sts-offered {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .sts-rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* --- ATS Table --- */
+        .ats-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .ats-table th {
+            padding: 0.65rem 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .ats-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            vertical-align: middle;
+        }
+
+        .ats-table tr:hover>td {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .ats-table tr.selected>td {
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        /* Pipeline mini-dots */
+        .pipeline-dots {
+            display: flex;
+            gap: 0.3rem;
+            align-items: center;
+        }
+
+        .pdot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .pdot.done {
+            border-color: transparent;
+        }
+
+        /* --- View Toggle Buttons --- */
+        .ats-view-toggle {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .ats-toggle-btn {
+            padding: 0.45rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ats-toggle-btn.active {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        /* --- Bulk Toolbar --- */
+        .bulk-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+        }
+
+        /* --- Kanban Board --- */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            min-height: 60vh;
+        }
+
+        .kanban-col {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid var(--col-color, #555);
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+        }
+
+        .kanban-col.drag-over {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--accent-green);
+        }
+
+        .kanban-col-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--admin-text);
+        }
+
+        .kanban-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .kanban-count {
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            padding: 0.1rem 0.55rem;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        .kanban-cards {
+            padding: 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            overflow-y: auto;
+        }
+
+        .kanban-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 0.85rem;
+            cursor: grab;
+            transition: all 0.2s;
+            backdrop-filter: blur(6px);
+        }
+
+        .kanban-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .kanban-card:active {
+            cursor: grabbing;
+        }
+
+        .kanban-card-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--admin-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .kanban-card-role {
+            font-size: 0.72rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .kanban-card-meta {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- Applicant Detail Modal --- */
+        .applicant-modal-inner {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            background: var(--admin-card);
+            border-radius: 20px;
+            overflow: hidden;
+            max-width: 1100px;
+            width: 95vw;
+            max-height: 90vh;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        .applicant-detail-left {
+            padding: 2rem 1.75rem;
+            border-right: 1px solid var(--glass-border);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .applicant-detail-right {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .applicant-avatar-lg {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .resume-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .resume-header h3 {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .resume-iframe {
+            flex: 1;
+            border: none;
+            width: 100%;
+            background: #fff;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            font-size: 0.8rem;
+        }
+
+        .detail-item .di-label {
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .detail-item .di-val {
+            color: var(--admin-text);
+            margin-top: 0.2rem;
+            word-break: break-all;
+        }
+
+        /* Procedure checklist */
+        .procedure-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .proc-check {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .proc-check:last-child {
+            border-bottom: none;
+        }
+
+        .proc-check input[type="checkbox"] {
+            accent-color: var(--accent-green);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* --- Email Composer --- */
+        .email-composer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(4px);
+        }
+
+        .email-composer-panel {
+            background: var(--admin-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 600px;
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .email-composer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .email-composer-header h3 {
+            font-size: 1.1rem;
+        }
+
+        .email-field-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .email-field-row label {
+            width: 70px;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .email-field-row .admin-input {
+            flex: 1;
+        }
+
+        /* Applicant small avatar in table */
+        .app-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .app-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+    </style>
+</head>
+
+
+<body class="admin-body">
+
+    <!-- Background Blobs -->
+    <div class="blob-admin blob-admin-1"></div>
+    <div class="blob-admin blob-admin-2"></div>
+
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <img src="../assets/silo_logo.png" alt="Silo Fortune">
+        </div>
+        <nav style="flex: 1; display: flex; flex-direction: column;">
+            <a href="#" class="admin-nav-link active" onclick="showSection('overview', this)">
+                <span style="margin-right: 12px;">📊</span> Overview
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('jobs', this)">
+                <span style="margin-right: 12px;">💼</span> Job Postings
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('blogs', this)">
+                <span style="margin-right: 12px;">📝</span> Blogs
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('events', this)">
+                <span style="margin-right: 12px;">📅</span> Events
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('outlets', this)">
+                <span style="margin-right: 12px;">🏪</span> Outlets
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('products', this)">
+                <span style="margin-right: 12px;">📦</span> Products
+            </a>
+            <a href="#" class="admin-nav-link" onclick="showSection('applicants', this)">
+                <span style="margin-right: 12px;">👥</span> Applicants
+            </a>
+
+            <!-- Super Admin Only -->
+            <div class="super-admin-only">
+                <div
+                    style="margin: 1.5rem 0 0.75rem 1rem; color: var(--text-dim); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Administration
+                </div>
+                <a href="#" class="admin-nav-link" onclick="showSection('users', this)">
+                    <span style="margin-right: 12px;">🛡️</span> Manage Admins
+                </a>
+                <a href="#" class="admin-nav-link" onclick="showSection('audit', this)">
+                    <span style="margin-right: 12px;">📜</span> Audit Logs
+                </a>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="theme-toggle" onclick="toggleTheme()"
+                style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+            </div>
+
+            <a href="#" class="admin-nav-link" onclick="logout()"
+                style="margin-top: auto; color: #ef4444; border-top: 1px solid var(--glass-border); border-radius: 0; padding-top: 1.5rem;">
+                <span style="margin-right: 12px;">🚪</span> Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main-content">
+        <!-- Top Header with User Info -->
+        <div class="top-header">
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar" id="userInitials">A</div>
+                <span class="user-name" id="userFullName">Administrator</span>
+            </div>
+        </div>
+
+        <div id="overview" class="dashboard-section active">
+            <div class="admin-header-row">
+                <h2>Dashboard Overview</h2>
+            </div>
+            <div class="grid-container">
+                <div class="card" onclick="showSection('jobs', document.querySelectorAll('.admin-nav-link')[1])"
+                    style="cursor: pointer;">
+                    <h3>Total Jobs</h3>
+                    <p id="stats-jobs">--</p>
+                </div>
+                <div class="card" onclick="showSection('blogs', document.querySelectorAll('.admin-nav-link')[2])"
+                    style="cursor: pointer;">
+                    <h3>Total Blogs</h3>
+                    <p id="stats-blogs">--</p>
+                </div>
+                <div class="card" onclick="showSection('outlets', document.querySelectorAll('.admin-nav-link')[3])"
+                    style="cursor: pointer;">
+                    <h3>Total Outlets</h3>
+                    <p id="stats-outlets">--</p>
+                </div>
+                <div class="card" onclick="showSection('products', document.querySelectorAll('.admin-nav-link')[4])"
+                    style="cursor: pointer;">
+                    <h3>Total Products</h3>
+                    <p id="stats-products">--</p>
+                </div>
+                <div class="card" onclick="showSection('applicants', document.querySelectorAll('.admin-nav-link')[5])"
+                    style="cursor: pointer;">
+                    <h3>Total Applicants</h3>
+                    <p id="stats-applicants">--</p>
+                </div>
+                <!-- Super Admin Only Stats -->
+                <div id="stats-users-card" class="card super-admin-only"
+                    onclick="showSection('users', document.querySelector('.super-admin-only .admin-nav-link'))"
+                    style="cursor: pointer; display: none; border-color: var(--accent-green);">
+                    <h3>Total Admins</h3>
+                    <p id="stats-users">--</p>
+                </div>
+            </div>
+
+            <!-- Graphs Section -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <div class="card" style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem;">Activity Overview</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+                <div class="card" style="padding: 1.5rem;">
+                    <h3 style="margin-bottom: 1rem;">Distribution</h3>
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="jobs" class="dashboard-section">
+            <div class="admin-header-row" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Job Postings & Frontend View</h2>
+                    <button onclick="openJobModal()" class="admin-btn admin-btn-primary">Post New Job</button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <input type="text" id="job-search" class="admin-input" placeholder="Search jobs..."
+                        onkeyup="loadJobs()" style="flex: 1; min-width: 200px;">
+                    <select id="job-filter-type" class="admin-input" onchange="loadJobs()" style="width: auto;">
+                        <option value="All">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-container" id="jobs-container"
+                style="margin-top: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <!-- Cards injected via JS -->
+            </div>
+        </div>
+
+        <div id="blogs" class="dashboard-section">
+            <div class="admin-header-row" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Manage Blogs</h2>
+                    <button onclick="showBlogEditor()" class="admin-btn admin-btn-primary">Write New Blog</button>
+                </div>
+
+                <!-- Liquid Glass Sub-Menu -->
+                <nav class="glass-nav">
+                    <button class="glass-tab active" onclick="switchBlogTab('main', this)">Main Website</button>
+                    <button class="glass-tab" onclick="switchBlogTab('developer', this)">Developer Hub</button>
+                    <button class="glass-tab" onclick="switchBlogTab('ks', this)">KS Blogs</button>
+                </nav>
+            </div>
+            <div class="grid-container" id="blogs-container"
+                style="margin-top: 0; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+                <!-- Dynamic cards will be injected here by loadBlogs() -->
+            </div>
+        </div>
+
+        <!-- Blog Editor Section (New) -->
+        <div id="blog-editor" class="dashboard-section">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="admin-header-row">
+                    <button onclick="hideBlogEditor()"
+                        style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--admin-text); display: flex; align-items: center;">
+                        &larr;
+                    </button>
+                    <h2 id="editor-title">Post New Blog</h2>
+                </div>
+
+                <div class="card" style="padding: 2.5rem;">
+                    <form id="blog-editor-form" onsubmit="handleCreateBlog(event)">
+                        <input type="hidden" name="blog_id" id="editor_blog_id">
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="admin-form-group" style="margin-bottom: 0;">
+                                <label class="admin-label">Blog Title</label>
+                                <input type="text" name="title" id="editor_blog_title" class="admin-input"
+                                    placeholder="Enter an engaging title" required>
+                            </div>
+
+                            <div class="admin-form-group" style="margin-bottom: 0;">
+                                <label class="admin-label">Category</label>
+                                <select name="category" id="editor_blog_category" class="admin-input" required>
+                                    <option value="General">General</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Updates">Updates</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Cover Image (Local JPG/PNG)</label>
+                                <input type="file" id="editor_blog_file" class="form-input" accept=".jpg,.jpeg,.png">
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Emoji Icon (Fallback)</label>
+                                <input type="text" name="image_emoji" id="editor_blog_emoji" class="form-input"
+                                    placeholder="e.g. 🚀 (used as placeholder image)">
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-label">Excerpt (Short Summary)</label>
+                            <textarea name="excerpt" id="editor_blog_excerpt" class="admin-input" rows="3"
+                                placeholder="A simplified summary for the card view..." required></textarea>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label class="admin-label">Content (Full Article)</label>
+                            <textarea name="content" id="editor_blog_content" class="admin-input" rows="12"
+                                placeholder="Write your full article here..." required></textarea>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" onclick="hideBlogEditor()"
+                                style="padding: 0.875rem 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-gray-200); background: transparent; color: var(--text-dim); cursor: pointer;">Cancel</button>
+                            <button type="submit" id="editor-submit-btn" class="btn-primary"
+                                style="width: auto; padding: 0.875rem 2rem;">Publish Blog</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="events" class="dashboard-section">
+            <div class="admin-header-row">
+                <h2>Manage Events</h2>
+                <button onclick="openEventModal()" class="admin-btn admin-btn-primary" style="margin-left: auto;">Add
+                    Event</button>
+            </div>
+            <div class="card" style="margin-top: 0;">
+                <table id="events-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Tickets</th>
+                            <th>Image</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="outlets" class="dashboard-section">
+            <div class="admin-header-row">
+                <h2>Manage Outlets</h2>
+                <button onclick="openOutletModal()" class="admin-btn admin-btn-primary" style="margin-left: auto;">Add
+                    Outlet</button>
+            </div>
+            <div class="card" style="margin-top: 0;">
+                <table id="outlets-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Region</th>
+                            <th>Pincode</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div id="products" class="dashboard-section">
+            <div class="admin-header-row">
+                <h2>Manage Products</h2>
+                <button onclick="openProductModal()" class="admin-btn admin-btn-primary" style="margin-left: auto;">Add
+                    Product</button>
+            </div>
+            <div class="card" style="margin-top: 0;">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Image</th>
+                            <th>Description</th>
+                            <th>Link</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== PRO ATS SECTION ==================== -->
+        <div id="applicants" class="dashboard-section">
+
+            <!-- ATS Header Row -->
+            <div class="admin-header-row">
+                <h2>🧑‍💼 ATS — Applicants</h2>
+                <div style="display:flex;gap:0.75rem;align-items:center;margin-left:auto;">
+                    <!-- View Toggle -->
+                    <div class="ats-view-toggle">
+                        <button id="btn-table-view" class="ats-toggle-btn active" onclick="switchATSView('table')">☰
+                            Table</button>
+                        <button id="btn-kanban-view" class="ats-toggle-btn" onclick="switchATSView('kanban')">⬛
+                            Kanban</button>
+                    </div>
+                    <button onclick="loadApplicants()" class="admin-btn admin-btn-primary">↻ Refresh</button>
+                </div>
+            </div>
+
+            <!-- Search / Filter Bar -->
+            <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
+                <input type="text" id="ats-search" class="admin-input" placeholder="🔍 Search name, email, role…"
+                    oninput="filterApplicants()" style="flex:1;min-width:200px;">
+                <select id="ats-status-filter" class="admin-input" onchange="filterApplicants()" style="width:auto;">
+                    <option value="">All Statuses</option>
+                    <option value="applied">Applied</option>
+                    <option value="tech_round">Tech Round</option>
+                    <option value="hr_round">HR Round</option>
+                    <option value="offered">Offered</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <!-- Bulk Actions Toolbar (hidden until selection) -->
+            <div id="bulk-toolbar" class="bulk-toolbar" style="display:none;">
+                <span id="bulk-count">0 selected</span>
+                <span style="margin:0 1rem;color:var(--text-dim);">→</span>
+                <select id="bulk-status-select" class="admin-input" style="width:auto;padding:0.4rem 0.75rem;">
+                    <option value="">Move to status…</option>
+                    <option value="applied">Applied</option>
+                    <option value="tech_round">Tech Round</option>
+                    <option value="hr_round">HR Round</option>
+                    <option value="offered">Offered</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <button onclick="applyBulkStatus()" class="admin-btn admin-btn-primary"
+                    style="padding:0.4rem 1rem;">Apply</button>
+                <button onclick="clearSelection()" class="admin-btn"
+                    style="padding:0.4rem 1rem;background:transparent;border:1px solid var(--glass-border);">Clear</button>
+            </div>
+
+            <!-- ===== TABLE VIEW ===== -->
+            <div id="ats-table-view">
+                <div class="card" style="margin-top:0;overflow-x:auto;">
+                    <table id="applicants-table" class="ats-table">
+                        <thead>
+                            <tr>
+                                <th style="width:32px;"><input type="checkbox" id="select-all-chk"
+                                        onchange="toggleSelectAll(this)"></th>
+                                <th onclick="sortATS('name')" style="cursor:pointer;">Name ⇅</th>
+                                <th onclick="sortATS('email')" style="cursor:pointer;">Email ⇅</th>
+                                <th onclick="sortATS('job')" style="cursor:pointer;">Role ⇅</th>
+                                <th onclick="sortATS('date')" style="cursor:pointer;">Date ⇅</th>
+                                <th onclick="sortATS('status')" style="cursor:pointer;">Status ⇅</th>
+                                <th>Pipeline</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ats-table-body">
+                            <!-- Filled via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== KANBAN VIEW ===== -->
+            <div id="ats-kanban-view" style="display:none;">
+                <div class="kanban-board">
+                    <div class="kanban-col" id="kanban-applied" data-status="applied"
+                        ondragover="event.preventDefault()" ondrop="onKanbanDrop(event,'applied')">
+                        <div class="kanban-col-header" style="--col-color:#3b82f6;">
+                            <span class="kanban-dot" style="background:#3b82f6;"></span> Applied
+                            <span class="kanban-count" id="kcount-applied">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kcards-applied"></div>
+                    </div>
+                    <div class="kanban-col" id="kanban-tech_round" data-status="tech_round"
+                        ondragover="event.preventDefault()" ondrop="onKanbanDrop(event,'tech_round')">
+                        <div class="kanban-col-header" style="--col-color:#f59e0b;">
+                            <span class="kanban-dot" style="background:#f59e0b;"></span> Tech Round
+                            <span class="kanban-count" id="kcount-tech_round">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kcards-tech_round"></div>
+                    </div>
+                    <div class="kanban-col" id="kanban-hr_round" data-status="hr_round"
+                        ondragover="event.preventDefault()" ondrop="onKanbanDrop(event,'hr_round')">
+                        <div class="kanban-col-header" style="--col-color:#8b5cf6;">
+                            <span class="kanban-dot" style="background:#8b5cf6;"></span> HR Round
+                            <span class="kanban-count" id="kcount-hr_round">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kcards-hr_round"></div>
+                    </div>
+                    <div class="kanban-col" id="kanban-offered" data-status="offered"
+                        ondragover="event.preventDefault()" ondrop="onKanbanDrop(event,'offered')">
+                        <div class="kanban-col-header" style="--col-color:#10b981;">
+                            <span class="kanban-dot" style="background:#10b981;"></span> Offered
+                            <span class="kanban-count" id="kcount-offered">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kcards-offered"></div>
+                    </div>
+                    <div class="kanban-col" id="kanban-rejected" data-status="rejected"
+                        ondragover="event.preventDefault()" ondrop="onKanbanDrop(event,'rejected')">
+                        <div class="kanban-col-header" style="--col-color:#ef4444;">
+                            <span class="kanban-dot" style="background:#ef4444;"></span> Rejected
+                            <span class="kanban-count" id="kcount-rejected">0</span>
+                        </div>
+                        <div class="kanban-cards" id="kcards-rejected"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== APPLICANT DETAIL MODAL ===== -->
+        <div id="applicant-modal" class="admin-modal" style="display:none;"
+            onclick="if(event.target===this)closeApplicantModal()">
+            <div class="applicant-modal-inner">
+                <!-- Left: Profile Details -->
+                <div class="applicant-detail-left">
+                    <button onclick="closeApplicantModal()"
+                        style="position:absolute;top:1rem;right:1rem;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--text-dim);">✕</button>
+                    <div class="applicant-avatar-lg" id="modal-avatar">?</div>
+                    <h2 id="modal-name" style="margin:1rem 0 0.25rem;"></h2>
+                    <p id="modal-email" style="color:var(--accent-green);font-size:0.9rem;"></p>
+                    <div id="modal-status-badge" class="status-badge" style="margin:0.75rem auto;"></div>
+
+                    <div class="detail-grid" id="modal-info-grid"></div>
+
+                    <!-- Procedure Checklist -->
+                    <div class="procedure-card">
+                        <h4
+                            style="margin-bottom:1rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);">
+                            Pipeline Checklist</h4>
+                        <label class="proc-check"><input type="checkbox" id="chk-verified"
+                                onchange="patchApplicant('is_verified',this.checked)"> ✅ Profile Verified</label>
+                        <label class="proc-check"><input type="checkbox" id="chk-tech"
+                                onchange="patchApplicant('technical_round',this.checked)"> 💻 Technical Round
+                            Done</label>
+                        <label class="proc-check"><input type="checkbox" id="chk-hr"
+                                onchange="patchApplicant('hr_round',this.checked)"> 🤝 HR Round Done</label>
+                    </div>
+
+                    <div style="display:flex;gap:0.75rem;margin-top:1.25rem;">
+                        <button onclick="openEmailComposer()" class="admin-btn admin-btn-primary" style="flex:1;">✉
+                            Compose Email</button>
+                        <button onclick="deleteApplicantFromModal()" class="admin-btn admin-btn-danger"
+                            style="flex:1;">🗑 Delete</button>
+                    </div>
+                </div>
+
+                <!-- Right: Resume Viewer -->
+                <div class="applicant-detail-right">
+                    <div class="resume-header">
+                        <h3>📄 Resume</h3>
+                        <a id="modal-resume-link" href="#" target="_blank" class="admin-btn"
+                            style="font-size:0.8rem;padding:0.35rem 0.75rem;">⬇ Download</a>
+                    </div>
+                    <iframe id="modal-resume-iframe" src="" class="resume-iframe" title="Resume Preview"></iframe>
+                    <p id="resume-fallback"
+                        style="display:none;text-align:center;margin-top:3rem;color:var(--text-dim);">
+                        Browser can't preview this file.<br>
+                        <a id="resume-fallback-link" href="#" target="_blank" style="color:var(--accent-green);">Click
+                            here to open it</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== EMAIL COMPOSER PANEL ===== -->
+        <div id="email-composer" class="email-composer-overlay" style="display:none;">
+            <div class="email-composer-panel">
+                <div class="email-composer-header">
+                    <h3>✉ Email Composer</h3>
+                    <button onclick="closeEmailComposer()"
+                        style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-dim);">✕</button>
+                </div>
+
+                <div class="email-field-row">
+                    <label>To</label>
+                    <input type="email" id="email-to" class="admin-input" readonly>
+                </div>
+                <div class="email-field-row">
+                    <label>Template</label>
+                    <select id="email-template" class="admin-input" onchange="applyEmailTemplate()">
+                        <option value="">— Choose Template —</option>
+                        <option value="schedule_interview">📅 Schedule Interview</option>
+                        <option value="offer_letter">🎉 Offer Letter</option>
+                        <option value="rejection">❌ Application Rejected</option>
+                        <option value="request_docs">📁 Request Documents</option>
+                        <option value="tech_round">💻 Tech Round Invite</option>
+                    </select>
+                </div>
+                <div class="email-field-row">
+                    <label>Subject</label>
+                    <input type="text" id="email-subject" class="admin-input" placeholder="Subject line…">
+                </div>
+                <div class="email-field-row" style="align-items:flex-start;">
+                    <label style="margin-top:0.5rem;">Body</label>
+                    <textarea id="email-body" class="admin-input" rows="10" placeholder="Email body…"
+                        style="font-family:inherit;resize:vertical;"></textarea>
+                </div>
+
+                <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem;">
+                    <button onclick="openInMailClient()" class="admin-btn admin-btn-primary">📨 Open in Mail
+                        Client</button>
+                    <button onclick="closeEmailComposer()" class="admin-btn"
+                        style="background:transparent;border:1px solid var(--glass-border);">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="users" class="dashboard-section">
+            <div class="admin-header-row">
+                <h2>Manage Admins</h2>
+                <button onclick="openUserModal()" class="admin-btn admin-btn-primary" style="margin-left: auto;">Create
+                    New Admin</button>
+            </div>
+            <div class="card" style="margin-top: 1.5rem;">
+                <table id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Full Name</th>
+                            <th>Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="audit" class="dashboard-section">
+            <div class="admin-header-row">
+                <h2>Audit Logs</h2>
+                <button onclick="loadAuditLogs()" class="admin-btn admin-btn-primary" style="margin-left: auto;">Refresh
+                    Logs</button>
+            </div>
+            <div class="card" style="margin-top: 1.5rem;">
+                <table id="audit-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User (ID)</th>
+                            <th>Action</th>
+                            <th>Target ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div> <!-- Final End of main-content -->
+
+    <!-- Modals (Simplified for brevity, would be full forms) -->
+    <!-- User Modal -->
+    <div id="user-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 400px;">
+            <h3 style="margin-bottom: 1.5rem;">Create Admin</h3>
+            <form id="create-admin-form" onsubmit="handleCreateAdmin(event)">
+                <div class="admin-form-group">
+                    <input type="email" name="email" class="admin-input" placeholder="Email" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="password" name="password" class="admin-input" placeholder="Password" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="full_name" class="admin-input" placeholder="Full Name">
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="phone" class="admin-input" placeholder="Phone">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('user-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Modal -->
+    <div id="job-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 500px;">
+            <h3 id="job-modal-title" style="margin-bottom: 1.5rem;">Post New Job</h3>
+            <form id="create-job-form" onsubmit="handleCreateJob(event)">
+                <input type="hidden" name="job_id" id="job_id">
+                <div class="admin-form-group">
+                    <input type="text" name="title" id="job_title" class="admin-input" placeholder="Job Title" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="location" id="job_location" class="admin-input" placeholder="Location"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="type" id="job_type" class="admin-input" placeholder="Type (e.g. Full-time)"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="salary_range" id="job_salary" class="admin-input"
+                        placeholder="Salary Range">
+                </div>
+                <div class="admin-form-group">
+                    <textarea name="description" id="job_description" class="admin-input" placeholder="Job Description"
+                        rows="4"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('job-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="job-submit-btn">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Blog Modal -->
+    <div id="blog-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 500px;">
+            <h3 id="blog-modal-title" style="margin-bottom: 1.5rem;">Write New Blog</h3>
+            <form id="create-blog-form" onsubmit="handleCreateBlog(event)">
+                <input type="hidden" name="blog_id" id="blog_id">
+                <div class="admin-form-group">
+                    <input type="text" name="title" id="blog_title" class="admin-input" placeholder="Title" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="image_emoji" id="blog_emoji" class="admin-input"
+                        placeholder="Emoji (e.g. 📝)">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label"
+                        style="display:block; margin-bottom:0.5rem; color:var(--text-dim); font-size:0.9rem;">Target
+                        Page</label>
+                    <select id="blog_type_selector" class="admin-input" onchange="updateCategoryOptions()">
+                        <option value="main">Main Website (blogs.html)</option>
+                        <option value="developer">Developer Hub (developers.html)</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label"
+                        style="display:block; margin-bottom:0.5rem; color:var(--text-dim); font-size:0.9rem;">Category</label>
+                    <select name="category" id="blog_category" class="admin-input">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <textarea name="excerpt" id="blog_excerpt" class="admin-input" placeholder="Excerpt" rows="2"
+                        required></textarea>
+                </div>
+                <div class="admin-form-group">
+                    <textarea name="content" id="blog_content" class="admin-input" placeholder="Full Content" rows="6"
+                        required></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('blog-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="blog-submit-btn">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="event-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 500px;">
+            <h3 id="event-modal-title" style="margin-bottom: 1.5rem;">Add Event</h3>
+            <form id="create-event-form" onsubmit="handleCreateEvent(event)">
+                <input type="hidden" name="event_id" id="event_id">
+                <input type="hidden" name="image_url" id="event_image_url">
+                <div class="admin-form-group">
+                    <input type="text" name="title" id="event_title" class="admin-input" placeholder="Event Title"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="datetime-local" name="date" id="event_date" class="admin-input" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="location" id="event_location" class="admin-input" placeholder="Location"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="number" name="total_tickets" id="event_tickets" class="admin-input"
+                        placeholder="Total Tickets" required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="number" name="price" id="event_price" class="admin-input"
+                        placeholder="Price (0 for free)">
+                </div>
+                <div class="admin-form-group">
+                    <input type="file" id="event_file" class="admin-input" accept="image/*">
+                </div>
+                <div class="admin-form-group">
+                    <textarea name="description" id="event_description" class="admin-input" placeholder="Description"
+                        rows="4"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('event-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="event-submit-btn">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Outlet Modal -->
+    <div id="outlet-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 400px;">
+            <h3 id="outlet-modal-title" style="margin-bottom: 1.5rem;">Add Outlet</h3>
+            <form id="create-outlet-form" onsubmit="handleCreateOutlet(event)">
+                <input type="hidden" name="outlet_id" id="outlet_id">
+                <div class="admin-form-group">
+                    <input type="text" name="name" id="outlet_name" class="admin-input" placeholder="Outlet Name"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="region" id="outlet_region" class="admin-input" placeholder="Region"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="pincode" id="outlet_pincode" class="admin-input" placeholder="Pincode"
+                        required>
+                </div>
+                <div class="admin-form-group">
+                    <input type="text" name="contact" id="outlet_contact" class="admin-input" placeholder="Contact Info"
+                        required>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('outlet-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="outlet-submit-btn">Add Outlet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="admin-modal" style="display:none;">
+        <div class="admin-card" style="width: 500px;">
+            <h3 id="product-modal-title" style="margin-bottom: 1.5rem;">Add Product</h3>
+            <form id="create-product-form" onsubmit="handleCreateProduct(event)">
+                <input type="hidden" name="product_id" id="product_id">
+                <div class="admin-form-group">
+                    <label class="admin-label">Product Name</label>
+                    <input type="text" name="name" id="product_name" class="admin-input"
+                        placeholder="e.g. Dairy Fortune" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">Product Image</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="file" id="product_file" class="admin-input" accept="image/*">
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">Product Link (Redirect URL)</label>
+                    <input type="url" name="product_link" id="product_link" class="admin-input"
+                        placeholder="https://example.com/product">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-label">Short Description</label>
+                    <textarea name="description" id="product_description" class="admin-input" rows="3"
+                        placeholder="Enter short description..."></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                    <button type="button" onclick="document.getElementById('product-modal').style.display='none'"
+                        class="admin-btn admin-btn-danger">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="product-submit-btn">Add
+                        Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.origin; // Admin server — always same origin as dashboard
+
+        // Global State for Blog Tabs (Liquid Glass)
+        let currentBlogTab = 'main';
+
+        function switchBlogTab(tab, btn) {
+            currentBlogTab = tab;
+            // Update UI
+            document.querySelectorAll('.glass-tab').forEach(t => t.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // Reload blogs with filter
+            loadBlogs();
+        }
+
+        // Auth Check
+        const token = localStorage.getItem('access_token');
+        const role = localStorage.getItem('role');
+
+        if (!token || (role !== 'admin' && role !== 'super_admin')) {
+            window.location.href = '../index.html?login=true';
+        }
+
+        // UI Adaptation
+        if (role === 'super_admin') {
+            document.querySelectorAll('.super-admin-only').forEach(el => el.style.display = 'block');
+        } else {
+            // For extra safety, ensure hidden if somehow leaked
+            document.querySelectorAll('.super-admin-only').forEach(el => el.remove());
+        }
+
+        // Navigation
+        // Theme Handling
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            document.body.classList.add('light-theme');
+            updateThemeUI('light');
+        }
+
+        function toggleTheme() {
+            const isLight = document.body.classList.toggle('light-theme');
+            const theme = isLight ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+            updateThemeUI(theme);
+        }
+
+        function updateThemeUI(theme) {
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+            if (theme === 'light') {
+                icon.innerText = '☀️';
+                text.innerText = 'Light Mode';
+            } else {
+                icon.innerText = '🌙';
+                text.innerText = 'Dark Mode';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('role');
+            localStorage.removeItem('theme'); // Optional: clear theme on logout?
+            window.location.href = '../index.html';
+        }
+
+        function showSection(sectionId, el) {
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+                section.style.display = ''; // Clear inline styles
+            });
+            document.querySelectorAll('.admin-nav-link').forEach(link => link.classList.remove('active'));
+
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.add('active');
+            } else {
+                console.error('Section not found:', sectionId);
+                return;
+            }
+
+            // Highlight nav link
+            if (el) {
+                el.classList.add('active');
+            }
+
+            // Load data
+            if (sectionId === 'users') loadUsers();
+            if (sectionId === 'audit') loadAuditLogs();
+            if (sectionId === 'applicants') loadApplicants();
+            if (sectionId === 'jobs') loadJobs();
+            if (sectionId === 'blogs') loadBlogs();
+            if (sectionId === 'events') loadEvents(); // Load events when section is shown
+            if (sectionId === 'outlets') loadOutlets();
+            if (sectionId === 'products') loadProducts();
+            if (sectionId === 'overview') loadStats();
+        }
+
+        // --- Users (Super Admin) ---
+        function openUserModal() { document.getElementById('user-modal').style.display = 'flex'; }
+
+        async function loadUsers() {
+            const tbody = document.querySelector('#users-table tbody');
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">Loading admins...</td></tr>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const users = await response.json();
+                    if (users.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem;">No users found.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = users.map(u => `
+                        <tr>
+                            <td data-label="Email">${u.email}</td>
+                            <td data-label="Role">${u.role}</td>
+                            <td data-label="Full Name">${u.full_name || '-'}</td>
+                            <td data-label="Active">${u.is_active ? 'Yes' : 'No'}</td>
+                            <td data-label="Actions">
+                                ${u.role !== 'super_admin' ? `<button class="btn-danger" onclick="deleteUser('${u.id}')">Delete</button>` : '-'}
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    const err = await response.json();
+                    console.error('Failed to load users:', err);
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 2rem; color: #ef4444;">Error: ${err.detail || 'Access denied'}</td></tr>`;
+                }
+            } catch (e) {
+                console.error('Network error loading users:', e);
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 2rem; color: #ef4444;">Network Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        async function handleCreateAdmin(e) {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/users`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('user-modal').style.display = 'none';
+                    e.target.reset();
+                    loadUsers();
+                    loadStats();
+                } else {
+                    const err = await res.json();
+                    alert('Failed to create admin: ' + (err.detail || 'Unknown error'));
+                }
+            } catch (e) { console.error('Error creating admin:', e); }
+        }
+
+        async function deleteUser(id) {
+            if (!confirm('Are you sure you want to delete this admin?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/users/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) { loadUsers(); loadStats(); }
+                else {
+                    const err = await res.json();
+                    alert('Failed to delete user: ' + (err.detail || 'Forbidden'));
+                }
+            } catch (e) { console.error('Error deleting user:', e); }
+        }
+
+        // --- Audit Logs ---
+        async function loadAuditLogs() {
+            const tbody = document.querySelector('#audit-table tbody');
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 2rem;">Loading audit logs...</td></tr>';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/audit`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    const logs = await response.json();
+                    if (logs.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 2rem;">No logs found.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = logs.map(log => `
+                        <tr>
+                            <td data-label="Timestamp">${new Date(log.timestamp).toLocaleString()}</td>
+                            <td data-label="User ID">${log.user_id}</td>
+                            <td data-label="Action">${log.action}</td>
+                            <td data-label="Target">${log.target_id || '-'}</td>
+                        </tr>
+                    `).join('');
+                } else {
+                    const err = await response.json();
+                    console.error('Failed to load audit logs:', err);
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 2rem; color: #ef4444;">Error: ${err.detail || 'Access denied'}</td></tr>`;
+                }
+            } catch (e) {
+                console.error('Network error loading audit logs:', e);
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 2rem; color: #ef4444;">Network Error: ${e.message}</td></tr>`;
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/analytics/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.status === 401) {
+                    logout();
+                    return;
+                }
+
+                if (response.ok) {
+                    const stats = await response.json();
+
+                    // Utility to format stats (show -- if null)
+                    const fmt = (val) => val === null ? '--' : val;
+
+                    const userRole = localStorage.getItem('role');
+
+                    // Update existing cards
+                    if (document.getElementById('stats-jobs')) document.getElementById('stats-jobs').innerText = fmt(stats.jobs);
+                    if (document.getElementById('stats-applicants')) document.getElementById('stats-applicants').innerText = fmt(stats.applicants);
+                    if (document.getElementById('stats-blogs')) document.getElementById('stats-blogs').innerText = fmt(stats.blogs);
+                    if (document.getElementById('stats-outlets')) document.getElementById('stats-outlets').innerText = fmt(stats.outlets);
+                    if (document.getElementById('stats-products')) document.getElementById('stats-products').innerText = fmt(stats.products);
+
+                    // Super Admin Only Card
+                    if (userRole === 'super_admin' && document.getElementById('stats-users-card')) {
+                        document.getElementById('stats-users-card').style.display = 'block';
+                        document.getElementById('stats-users').innerText = fmt(stats.users);
+                    }
+
+                    // Render Charts
+                    renderCharts(stats);
+                }
+            } catch (e) { console.error('Error loading stats:', e); }
+        }
+
+        let activityChartInstance = null;
+        let distributionChartInstance = null;
+
+        function renderCharts(stats) {
+            const ctxActivity = document.getElementById('activityChart').getContext('2d');
+            const ctxDistribution = document.getElementById('distributionChart').getContext('2d');
+
+            // Destroy existing charts if any
+            if (activityChartInstance) activityChartInstance.destroy();
+            if (distributionChartInstance) distributionChartInstance.destroy();
+
+            // Activity Chart (Bar)
+            activityChartInstance = new Chart(ctxActivity, {
+                type: 'bar',
+                data: {
+                    labels: ['Jobs', 'Applicants', 'Blogs', 'Outlets', 'Admins'],
+                    datasets: [{
+                        label: 'Total Count',
+                        data: [stats.jobs, stats.applicants, stats.blogs, stats.outlets, stats.users],
+                        backgroundColor: [
+                            'rgba(67, 160, 71, 0.7)',
+                            'rgba(255, 179, 0, 0.7)',
+                            'rgba(21, 101, 192, 0.7)',
+                            'rgba(156, 39, 176, 0.7)',
+                            'rgba(244, 67, 54, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(67, 160, 71, 1)',
+                            'rgba(255, 179, 0, 1)',
+                            'rgba(21, 101, 192, 1)',
+                            'rgba(156, 39, 176, 1)',
+                            'rgba(244, 67, 54, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                            ticks: { color: '#a1a1a6' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#a1a1a6' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Distribution Chart (Doughnut)
+            distributionChartInstance = new Chart(ctxDistribution, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Jobs', 'Blogs', 'Outlets'],
+                    datasets: [{
+                        data: [stats.jobs, stats.blogs, stats.outlets],
+                        backgroundColor: [
+                            '#43a047',
+                            '#1565C0',
+                            '#9c27b0'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#a1a1a6' }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // --- Jobs ---
+        function openJobModal() {
+            document.getElementById('create-job-form').reset();
+            document.getElementById('job_id').value = '';
+            document.getElementById('job-modal-title').innerText = 'Post New Job';
+            document.getElementById('job-submit-btn').innerText = 'Post Job';
+            document.getElementById('job-modal').style.display = 'flex';
+        }
+
+        async function loadJobs() {
+            try {
+                const search = document.getElementById('job-search')?.value || '';
+                const type = document.getElementById('job-filter-type')?.value || 'All';
+
+                // Fetch using query params if supported, but filtering in frontend is fine for now
+                const response = await fetch(`${API_BASE_URL}/api/jobs`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                let jobs = await response.json();
+
+                if (search) jobs = jobs.filter(j => j.title.toLowerCase().includes(search.toLowerCase()));
+                if (type !== 'All') jobs = jobs.filter(j => j.type === type);
+
+                const container = document.getElementById('jobs-container');
+                if (jobs.length === 0) {
+                    container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-dim);">No jobs found matching criteria.</div>';
+                    return;
+                }
+
+                container.innerHTML = jobs.map(job => `
+                    <div class="card" style="padding: 1.5rem; display: flex; flex-direction: column; height: 100%;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <h3 style="margin: 0; font-size: 1.25rem; color: var(--color-primary-dark);">${job.title}</h3>
+                            <span style="background: rgba(16, 185, 129, 0.1); color: var(--accent-green); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;">${job.type}</span>
+                        </div>
+                        
+                        <div style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1rem; flex: 1;">
+                            <div style="margin-bottom: 0.5rem;">📍 ${job.location}</div>
+                            <div style="margin-bottom: 0.5rem;">💰 ${job.salary_range || 'Not specified'}</div>
+                            <div style="margin-bottom: 0.5rem;">📝 ${job.experience || 'Any'} experience</div>
+                            
+                            <p style="margin-top: 1rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">
+                                ${job.description || 'No description provided.'}
+                            </p>
+                        </div>
+                        
+                        <div style="display: flex; gap: 0.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem; margin-top: auto;">
+                            <button class="btn-primary" onclick="editJob('${job.id}')" style="flex: 1; padding: 0.5rem; font-size: 0.9rem;">Edit</button>
+                            <button class="btn-danger" onclick="deleteJob('${job.id}')" style="flex: 1; padding: 0.5rem; font-size: 0.9rem;">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function editJob(id) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/jobs`);
+                const jobs = await response.json();
+                const job = jobs.find(j => j.id === id);
+                if (job) {
+                    document.getElementById('job_id').value = job.id;
+                    document.getElementById('job_title').value = job.title;
+                    document.getElementById('job_location').value = job.location;
+                    document.getElementById('job_type').value = job.type;
+                    document.getElementById('job_salary').value = job.salary_range || '';
+                    document.getElementById('job_description').value = job.description || '';
+
+                    document.getElementById('job-modal-title').innerText = 'Edit Job';
+                    document.getElementById('job-submit-btn').innerText = 'Update Job';
+                    document.getElementById('job-modal').style.display = 'flex';
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function handleCreateJob(e) {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            const id = data.job_id;
+            delete data.job_id;
+
+            const url = id ? `${API_BASE_URL}/api/jobs/${id}` : `${API_BASE_URL}/api/jobs`;
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('job-modal').style.display = 'none';
+                    e.target.reset();
+                    loadJobs();
+                    loadStats(); // Update stats
+                } else alert('Failed to save job');
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteJob(id) {
+            if (!confirm('Delete this job?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/jobs/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok) { loadJobs(); loadStats(); }
+            } catch (e) { console.error(e); }
+        }
+
+        // --- Blogs ---        
+
+        // Colors for blog cards (Pseudo-random)
+        const BLOG_COLORS = [
+            'linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%)', // Deep Green
+            'linear-gradient(135deg, #FFB300 0%, #FFD54F 100%)', // Gold
+            'linear-gradient(135deg, #1565C0 0%, #1976D2 100%)', // Deep Blue
+            'linear-gradient(135deg, #2E7D32 0%, #4facfe 100%)', // Green-Blue Mix
+            'linear-gradient(135deg, #FFD54F 0%, #1B5E20 100%)'  // Gold-Green Mix
+        ];
+
+        function getBlogColor(category) {
+            if (!category) return BLOG_COLORS[0];
+            const index = category.length % BLOG_COLORS.length;
+            return BLOG_COLORS[index];
+        }
+
+        async function loadBlogs() {
+            const container = document.getElementById('blogs-container');
+            if (!container) return;
+
+            container.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 2rem; color: var(--text-dim);">Loading blogs...</p>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/blogs`);
+                if (response.ok) {
+                    let blogs = await response.json();
+
+                    // Filter based on active tab
+                    if (currentBlogTab === 'main') {
+                        blogs = blogs.filter(b => b.category.startsWith('Main:') || (!b.category.includes(':') && !['Engineering', 'AI/ML'].includes(b.category)));
+                    } else if (currentBlogTab === 'developer') {
+                        blogs = blogs.filter(b => b.category.startsWith('Dev:') || ['Engineering', 'AI/ML', 'Data', 'Mobile', 'DevOps'].includes(b.category));
+                    } else if (currentBlogTab === 'ks') {
+                        blogs = blogs.filter(b => b.category.startsWith('KS:'));
+                    }
+
+                    if (blogs.length === 0) {
+                        container.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 2rem; color: var(--text-dim);">No blogs found in this section.</p>';
+                        return;
+                    }
+
+                    container.innerHTML = blogs.map(blog => {
+                        const date = new Date(blog.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                        const bgGradient = getBlogColor(blog.category);
+                        const emoji = blog.image_emoji || '📰';
+
+                        let displayCategory = blog.category;
+                        if (displayCategory.includes(': ')) displayCategory = displayCategory.split(': ')[1];
+
+                        return `
+                        <div class="dashboard-card" style="padding: 0; overflow: hidden; position: relative; display: flex; flex-direction: column; height: 100%;">
+                            <div style="height: 160px; background: ${blog.image_url ? `url('${blog.image_url}') center/cover` : bgGradient}; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: rgba(255,255,255,0.9);">
+                                ${blog.image_url ? '' : emoji}
+                            </div>
+                            <div style="padding: 1.5rem; flex: 1; display: flex; flex-direction: column;">
+                                <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem;">
+                                    <span class="blog-card-badge">${displayCategory}</span>
+                                    <div style="display:flex; gap:0.5rem;">
+                                        <button onclick="editBlog('${blog.id}')" class="admin-btn admin-btn-secondary" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">✏️</button>
+                                        <button onclick="deleteBlog('${blog.id}')" class="admin-btn admin-btn-danger" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">🗑️</button>
+                                    </div>
+                                </div>
+                                <h3 style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--admin-text);">${blog.title}</h3>
+                                <p style="color:var(--admin-dim); font-size:0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 1rem;">${blog.excerpt || ''}</p>
+                                <div style="margin-top:auto; font-size:0.8rem; color:var(--admin-dim);">
+                                    ${date}
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<p style="color:red; text-align: center;">Error loading blogs</p>';
+            }
+        }
+
+        async function editBlog(id) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/blogs/${id}`);
+                if (res.ok) {
+                    const blog = await res.json();
+                    showBlogEditor(blog);
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // --- BLOG EDITOR ---
+        function showBlogEditor(blog = null) {
+            document.getElementById('blogs').classList.remove('active');
+            setTimeout(() => document.getElementById('blogs').style.display = 'none', 400);
+
+            const editor = document.getElementById('blog-editor');
+            editor.style.display = 'block';
+            setTimeout(() => editor.classList.add('active'), 50);
+
+            const form = document.getElementById('blog-editor-form');
+            form.reset();
+
+            const categorySelector = document.getElementById('editor_blog_category');
+
+            // Define Categories
+            const BLOG_TYPES = {
+                main: ['Main: General', 'Main: Product', 'Main: Company', 'Main: Agriculture', 'Main: Success Stories'],
+                developer: ['Dev: Engineering', 'Dev: AI/ML', 'Dev: Data', 'Dev: Mobile', 'Dev: DevOps', 'Dev: General'],
+                ks: ['KS: General', 'KS: Updates', 'KS: Thoughts', 'KS: Announcements']
+            };
+
+            // Determine Type
+            let type = currentBlogTab;
+            if (blog) {
+                if (blog.category.startsWith('Dev:')) type = 'developer';
+                else if (blog.category.startsWith('KS:')) type = 'ks';
+                else type = 'main';
+            }
+
+            // Populate Categories
+            const options = BLOG_TYPES[type] || BLOG_TYPES['main'];
+            categorySelector.innerHTML = options.map(opt => {
+                const cleanName = opt.split(': ')[1] || opt;
+                return `<option value="${opt}">${cleanName}</option>`;
+            }).join('');
+
+            if (blog) {
+                document.getElementById('editor-title').innerText = 'Edit Blog Post';
+                document.getElementById('editor-submit-btn').innerText = 'Update Blog';
+
+                document.getElementById('editor_blog_id').value = blog.id;
+                document.getElementById('editor_blog_title').value = blog.title;
+                document.getElementById('editor_blog_category').value = blog.category;
+                document.getElementById('editor_blog_excerpt').value = blog.excerpt;
+                document.getElementById('editor_blog_content').value = blog.content;
+                document.getElementById('editor_blog_emoji').value = blog.image_emoji || '📝';
+            } else {
+                document.getElementById('editor-title').innerText = 'Post New Blog';
+                document.getElementById('editor-submit-btn').innerText = 'Publish Blog';
+                document.getElementById('editor_blog_id').value = '';
+            }
+        }
+
+
+
+        function hideBlogEditor() {
+            showSection('blogs', document.querySelector('.admin-nav-link[onclick*="blogs"]'));
+        }
+
+        async function handleCreateBlog(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            // Handle Local File Upload
+            const fileInput = document.getElementById('editor_blog_file');
+            if (fileInput && fileInput.files[0]) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', fileInput.files[0]);
+                try {
+                    const uploadRes = await fetch(`${API_BASE_URL}/api/upload`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token} ` },
+                        body: uploadFormData
+                    });
+                    if (uploadRes.ok) {
+                        const uploadData = await uploadRes.json();
+                        data.image_url = uploadData.url;
+                    } else {
+                        alert('Image upload failed');
+                        return;
+                    }
+                } catch (err) {
+                    console.error('Upload error:', err);
+                    alert('Error uploading image');
+                    return;
+                }
+            }
+
+            // Ensure emoji default
+            if (!data.image_emoji) data.image_emoji = "📝";
+            const id = data.blog_id;
+            delete data.blog_id;
+
+            const url = id ? `${API_BASE_URL}/api/blogs /${id}` : `${API_BASE_URL}/api/blogs`;
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token} `, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    hideBlogEditor(); // Switch back to list
+                    loadBlogs();
+                    loadStats();
+                } else alert('Failed to save blog');
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteBlog(id) {
+            if (!confirm('Delete this blog?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/blogs/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token} ` }
+                });
+                if (res.ok) { loadBlogs(); loadStats(); }
+            } catch (e) { console.error(e); }
+        }
+
+        // --- Outlets ---
+        // --- Outlets ---
+        function openOutletModal() {
+            // Reset for Create Mode
+            document.getElementById('create-outlet-form').reset();
+            document.getElementById('outlet_id').value = '';
+            document.getElementById('outlet-modal-title').innerText = 'Add Outlet';
+            document.getElementById('outlet-submit-btn').innerText = 'Add Outlet';
+            document.getElementById('outlet-modal').style.display = 'flex';
+        }
+
+        async function editOutlet(id) {
+            try {
+                // Fetch details (could pass object, but fetching ensures fresh data)
+                // Since we don't have a single GET endpoint, we find it in the current list or assume we have data.
+                // Better approach: Since we loaded all outlets, find it in memory if possible? 
+                // BUT simpler is just to grab the row data or fetch all and find. 
+                // Let's iterate the table or fetch fresh.
+                // Optimization: fetch all again? Or store in global var?
+                // Let's just Loop through the loaded data if we had it stored.
+                // We'll trust the user has the list loaded.
+
+                // For now, let's just fetch all and find (inefficient but safe) or add data attributes to the row.
+                // Let's use data attributes on the edit button for simplicity on next render? 
+                // Actually, let's just fetch the list again internally or filter.
+                const response = await fetch(`${API_BASE_URL}/api/outlets`);
+                const outlets = await response.json();
+                const outlet = outlets.find(o => o.id === id);
+
+                if (outlet) {
+                    document.getElementById('outlet_id').value = outlet.id;
+                    document.getElementById('outlet_name').value = outlet.name;
+                    document.getElementById('outlet_region').value = outlet.region;
+                    document.getElementById('outlet_pincode').value = outlet.pincode;
+                    document.getElementById('outlet_contact').value = outlet.contact;
+
+                    document.getElementById('outlet-modal-title').innerText = 'Edit Outlet';
+                    document.getElementById('outlet-submit-btn').innerText = 'Update';
+                    document.getElementById('outlet-modal').style.display = 'flex';
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadOutlets() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/outlets`);
+                const outlets = await response.json();
+                const tbody = document.querySelector('#outlets-table tbody');
+                tbody.innerHTML = outlets.map(outlet => `
+                            <tr>
+                        <td data-label="Name">${outlet.name}</td>
+                        <td data-label="Region">${outlet.region}</td>
+                        <td data-label="Pincode">${outlet.pincode}</td>
+                        <td data-label="Contact">${outlet.contact}</td>
+                        <td data-label="Actions">
+                            <button class="btn-primary" onclick="editOutlet('${outlet.id}')" style="margin-right:0.5rem;">Edit</button>
+                            <button class="btn-danger" onclick="deleteOutlet('${outlet.id}')">Delete</button>
+                        </td>
+                    </tr>
+                            `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function handleCreateOutlet(e) {
+            e.preventDefault();
+            const data = Object.fromEntries(new FormData(e.target));
+            const id = data.outlet_id;
+            delete data.outlet_id; // Don't send ID in body for create/update schema if not needed
+
+            const url = id ? `${API_BASE_URL}/api/outlets /${id}` : `${API_BASE_URL}/api/outlets`;
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token} `, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('outlet-modal').style.display = 'none';
+                    e.target.reset();
+                    loadOutlets();
+                    loadStats();
+                } else alert('Failed to save outlet');
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteOutlet(id) {
+            if (!confirm('Delete this outlet?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/outlets /${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token} ` }
+                });
+                if (res.ok) { loadOutlets(); loadStats(); }
+            } catch (e) { console.error(e); }
+        }
+
+        // --- Products ---
+        function openProductModal() {
+            document.getElementById('create-product-form').reset();
+            document.getElementById('product_id').value = '';
+            document.getElementById('product-modal-title').innerText = 'Add Product';
+            document.getElementById('product-submit-btn').innerText = 'Add Product';
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products`);
+                const products = await response.json();
+                const tbody = document.querySelector('#products-table tbody');
+                tbody.innerHTML = products.map(p => `
+                            <tr>
+                        <td data-label="Name">${p.name}</td>
+                        <td data-label="Image">${p.image_url ? `<img src="${p.image_url}" style="height:40px; border-radius:4px;">` : 'No Image'}</td>
+                        <td data-label="Description">${p.description || '-'}</td>
+                        <td data-label="Link"><a href="${p.product_link}" target="_blank" style="color:var(--admin-accent)">Link</a></td>
+                        <td data-label="Actions">
+                            <button class="btn-primary" onclick="editProduct('${p.id}')" style="margin-right:0.5rem;">Edit</button>
+                            <button class="btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>
+                        </td>
+                    </tr>
+                            `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/products`);
+                const products = await response.json();
+                const p = products.find(prod => prod.id === id);
+                if (p) {
+                    document.getElementById('product_id').value = p.id;
+                    document.getElementById('product_name').value = p.name;
+                    document.getElementById('product_link').value = p.product_link || '';
+                    document.getElementById('product_description').value = p.description || '';
+
+                    document.getElementById('product-modal-title').innerText = 'Edit Product';
+                    document.getElementById('product-submit-btn').innerText = 'Update';
+                    document.getElementById('product-modal').style.display = 'flex';
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function handleCreateProduct(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            const id = data.product_id;
+            delete data.product_id;
+
+            // Handle Image Upload
+            const fileInput = document.getElementById('product_file');
+            if (fileInput.files[0]) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', fileInput.files[0]);
+                try {
+                    const uploadRes = await fetch(`${API_BASE_URL}/api/upload`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token} ` },
+                        body: uploadFormData
+                    });
+                    if (uploadRes.ok) {
+                        const uploadData = await uploadRes.json();
+                        data.image_url = uploadData.url;
+                    } else {
+                        alert('Image upload failed');
+                        return;
+                    }
+                } catch (err) {
+                    console.error('Upload Error:', err);
+                    alert('Error uploading image');
+                    return;
+                }
+            }
+
+            const url = id ? `${API_BASE_URL}/api/products/${id}` : `${API_BASE_URL}/api/products`;
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token} `, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('product-modal').style.display = 'none';
+                    loadProducts();
+                    loadStats();
+                } else alert('Failed to save product');
+            } catch (e) { console.error(e); }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Delete this product?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/products/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token} ` }
+                });
+                if (res.ok) { loadProducts(); loadStats(); }
+            } catch (e) { console.error(e); }
+        }
+
+        // --- Events ---
+        function openEventModal() {
+            document.getElementById('create-event-form').reset();
+            document.getElementById('event_id').value = '';
+            document.getElementById('event-modal-title').innerText = 'Add Event';
+            document.getElementById('event-submit-btn').innerText = 'Save Event';
+            document.getElementById('event-modal').style.display = 'flex';
+        }
+
+        async function loadEvents() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/events`);
+                const events = await response.json();
+                const tbody = document.querySelector('#events-table tbody');
+                tbody.innerHTML = events.map(e => `
+                    <tr>
+                        <td data-label="Title">${e.title}</td>
+                        <td data-label="Date">${new Date(e.date).toLocaleString()}</td>
+                        <td data-label="Location">${e.location}</td>
+                        <td data-label="Tickets">${e.total_tickets}</td>
+                        <td data-label="Image">${e.image_url ? `<img src="${e.image_url}" style="height:40px; border-radius:4px;">` : 'No Image'}</td>
+                        <td data-label="Actions">
+                            <button class="btn-primary" onclick="editEvent('${e.id}')" style="margin-right:0.5rem;">Edit</button>
+                            <button class="btn-danger" onclick="deleteEvent('${e.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) { console.error('Error loading events:', e); }
+        }
+
+        async function editEvent(id) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/events`);
+                const events = await response.json();
+                const event = events.find(e => e.id === id);
+                if (event) {
+                    document.getElementById('event_id').value = event.id;
+                    document.getElementById('event_title').value = event.title;
+                    // Format date for datetime-local input (YYYY-MM-DDTHH:MM)
+                    const date = new Date(event.date);
+                    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+                    document.getElementById('event_date').value = date.toISOString().slice(0, 16);
+
+                    document.getElementById('event_location').value = event.location;
+                    document.getElementById('event_tickets').value = event.total_tickets;
+                    document.getElementById('event_price').value = event.price || 0;
+                    document.getElementById('event_description').value = event.description || '';
+                    document.getElementById('event_image_url').value = event.image_url || '';
+
+                    document.getElementById('event-modal-title').innerText = 'Edit Event';
+                    document.getElementById('event-submit-btn').innerText = 'Update Event';
+                    document.getElementById('event-modal').style.display = 'flex';
+                }
+            } catch (e) { console.error('Error fetching event for edit:', e); }
+        }
+
+        async function handleCreateEvent(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            const id = data.event_id;
+            delete data.event_id;
+
+            // Handle Image Upload
+            const fileInput = document.getElementById('event_file');
+            if (fileInput.files[0]) {
+                const uploadFormData = new FormData();
+                uploadFormData.append('file', fileInput.files[0]);
+                try {
+                    const uploadRes = await fetch(`${API_BASE_URL}/api/upload`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token} ` },
+                        body: uploadFormData
+                    });
+                    if (uploadRes.ok) {
+                        const uploadData = await uploadRes.json();
+                        data.image_url = uploadData.url;
+                    } else {
+                        alert('Image upload failed');
+                        return;
+                    }
+                } catch (err) {
+                    console.error('Upload Error:', err);
+                    alert('Error uploading image');
+                    return;
+                }
+            } else if (!data.image_url && !id) {
+                // No new image and no existing image url implies no image if new event
+                // But we allow creating without image, or placeholder logic can be added here
+            }
+
+            const url = id ? `${API_BASE_URL}/api/events/${id}` : `${API_BASE_URL}/api/events`;
+            const method = id ? 'PUT' : 'POST';
+
+            // Ensure types match schema
+            // total_tickets is string in schema? Main.py uses EventCreate which inherits EventBase. 
+            // EventBase has total_tickets: str. So string is fine.
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': `Bearer ${token} `, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    document.getElementById('event-modal').style.display = 'none';
+                    loadEvents();
+                } else {
+                    const err = await res.json();
+                    alert('Failed to save event: ' + (err.detail || 'Unknown error'));
+                }
+            } catch (e) { console.error('Error saving event:', e); }
+        }
+
+        async function deleteEvent(id) {
+            if (!confirm('Delete this event?')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/events/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token} ` }
+                });
+                if (res.ok) { loadEvents(); }
+                else alert('Failed to delete event');
+            } catch (e) { console.error('Error deleting event:', e); }
+        }
+
+        // =====================================================================
+        // PRO ATS MODULE
+        // =====================================================================
+        let _atsAll = [];       // master data array
+        let _atsFiltered = [];  // currently visible after filter
+        let _atsSortCol = '';
+        let _atsSortAsc = true;
+        let _selectedIds = new Set();
+        let _currentApplicant = null;
+        let _draggedId = null;
+        let _jobMap = {};
+
+        async function loadApplicants() {
+            try {
+                const [appsRes, jobsRes] = await Promise.all([
+                    fetch(`${API_BASE_URL}/api/applicants`, { headers: { 'Authorization': `Bearer ${token}` } }),
+                    fetch(`${API_BASE_URL}/api/jobs`, { headers: { 'Authorization': `Bearer ${token}` } })
+                ]);
+                if (!appsRes.ok) throw new Error('Failed to load applicants');
+                _atsAll = await appsRes.json();
+                const jobs = jobsRes.ok ? await jobsRes.json() : [];
+                _jobMap = {};
+                if (Array.isArray(jobs)) jobs.forEach(j => _jobMap[j.id] = j.title);
+                filterApplicants();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('ats-table-body').innerHTML =
+                    `<tr><td colspan="8" style="text-align:center;padding:2rem;color:#ef4444;">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        function filterApplicants() {
+            const q = (document.getElementById('ats-search')?.value || '').toLowerCase();
+            const sf = (document.getElementById('ats-status-filter')?.value || '').toLowerCase();
+            _atsFiltered = _atsAll.filter(a => {
+                const name = (a.name || '').toLowerCase();
+                const email = (a.email || '').toLowerCase();
+                const job = (_jobMap[a.job_id] || '').toLowerCase();
+                const status = (a.status || '').toLowerCase();
+                const matchQ = !q || name.includes(q) || email.includes(q) || job.includes(q);
+                const matchS = !sf || status === sf;
+                return matchQ && matchS;
+            });
+            if (_atsSortCol) _sortApply();
+            renderATSTable();
+            renderKanban();
+        }
+
+        // ----- Status badge helpers -----
+        const STATUS_LABELS = { applied: 'Applied', tech_round: 'Tech Round', hr_round: 'HR Round', offered: 'Offered', rejected: 'Rejected' };
+        const STATUS_COLORS = { applied: '#3b82f6', tech_round: '#f59e0b', hr_round: '#8b5cf6', offered: '#10b981', rejected: '#ef4444' };
+        function statusBadgeHTML(s) {
+            const lbl = STATUS_LABELS[s] || s || 'Applied';
+            const cls = 'sts-' + (s || 'applied').replace(' ', '_');
+            return `<span class="status-badge ${cls}">${lbl}</span>`;
+        }
+
+        // ----- Table View -----
+        function renderATSTable() {
+            const tbody = document.getElementById('ats-table-body');
+            if (!tbody) return;
+            if (_atsFiltered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-dim);">No applicants found.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = _atsFiltered.map(app => {
+                const name = app.name || `${app.first_name || ''} ${app.last_name || ''}`.trim() || 'Unknown';
+                const initials = name.slice(0, 2).toUpperCase();
+                const jobTitle = app.job_id ? (_jobMap[app.job_id] || 'Unknown Role') : 'General';
+                const date = app.applied_at ? new Date(app.applied_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+                const s = (app.status || 'applied').toLowerCase();
+                const sel = _selectedIds.has(app.id) ? 'selected' : '';
+                const pipeline = `
+                    <div class="pipeline-dots" title="Verified / Tech / HR">
+                        <div class="pdot done" style="background:${app.is_verified ? '#10b981' : 'rgba(255,255,255,0.1)'};" title="Verified"></div>
+                        <div class="pdot done" style="background:${app.technical_round ? '#f59e0b' : 'rgba(255,255,255,0.1)'};" title="Technical"></div>
+                        <div class="pdot done" style="background:${app.hr_round ? '#8b5cf6' : 'rgba(255,255,255,0.1)'};" title="HR"></div>
+                    </div>`;
+                return `<tr class="${sel}" data-id="${app.id}">
+                    <td><input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleRowSelect(${app.id},this)"></td>
+                    <td><div class="app-name-cell">
+                        <div class="app-avatar">${initials}</div>
+                        <span style="cursor:pointer;color:var(--accent-green);" onclick="openApplicantModal(${app.id})">${name}</span>
+                    </div></td>
+                    <td>${app.email}</td>
+                    <td>${jobTitle}</td>
+                    <td>${date}</td>
+                    <td>${statusBadgeHTML(s)}</td>
+                    <td>${pipeline}</td>
+                    <td style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                        <button class="admin-btn" style="padding:0.25rem 0.6rem;font-size:0.75rem;" onclick="openApplicantModal(${app.id})">👁 View</button>
+                        <button class="admin-btn admin-btn-danger" style="padding:0.25rem 0.6rem;font-size:0.75rem;" onclick="deleteApplicant(${app.id})">🗑</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ----- Sorting -----
+        function sortATS(col) {
+            if (_atsSortCol === col) _atsSortAsc = !_atsSortAsc;
+            else { _atsSortCol = col; _atsSortAsc = true; }
+            _sortApply();
+            renderATSTable();
+        }
+        function _sortApply() {
+            _atsFiltered.sort((a, b) => {
+                let va, vb;
+                if (_atsSortCol === 'name') { va = a.name || ''; vb = b.name || ''; }
+                else if (_atsSortCol === 'email') { va = a.email || ''; vb = b.email || ''; }
+                else if (_atsSortCol === 'job') { va = _jobMap[a.job_id] || ''; vb = _jobMap[b.job_id] || ''; }
+                else if (_atsSortCol === 'status') { va = a.status || ''; vb = b.status || ''; }
+                else if (_atsSortCol === 'date') { va = a.applied_at || ''; vb = b.applied_at || ''; }
+                return _atsSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+            });
+        }
+
+        // ----- View Toggle -----
+        function switchATSView(view) {
+            document.getElementById('ats-table-view').style.display = view === 'table' ? '' : 'none';
+            document.getElementById('ats-kanban-view').style.display = view === 'kanban' ? '' : 'none';
+            document.getElementById('btn-table-view').classList.toggle('active', view === 'table');
+            document.getElementById('btn-kanban-view').classList.toggle('active', view === 'kanban');
+            if (view === 'kanban') renderKanban();
+        }
+
+        // ----- Kanban -----
+        function renderKanban() {
+            const cols = ['applied', 'tech_round', 'hr_round', 'offered', 'rejected'];
+            cols.forEach(key => {
+                const cards = document.getElementById('kcards-' + key);
+                const count = document.getElementById('kcount-' + key);
+                if (!cards) return;
+                const group = _atsFiltered.filter(a => (a.status || 'applied').toLowerCase() === key);
+                if (count) count.textContent = group.length;
+                cards.innerHTML = group.map(app => {
+                    const name = app.name || `${app.first_name || ''} ${app.last_name || ''}`.trim() || 'Unknown';
+                    const job = app.job_id ? (_jobMap[app.job_id] || 'Unknown Role') : 'General';
+                    const date = app.applied_at ? new Date(app.applied_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : '';
+                    return `<div class="kanban-card" draggable="true"
+                        ondragstart="onKanbanDragStart(event,${app.id})"
+                        onclick="openApplicantModal(${app.id})">
+                        <div class="kanban-card-name">${name}</div>
+                        <div class="kanban-card-role">📌 ${job}</div>
+                        <div class="kanban-card-meta"><span>${app.email}</span><span>${date}</span></div>
+                    </div>`;
+                }).join('') || `<div style="text-align:center;color:var(--text-dim);font-size:0.8rem;padding:1rem;">Drop cards here</div>`;
+            });
+        }
+
+        function onKanbanDragStart(event, id) {
+            _draggedId = id;
+            event.dataTransfer.effectAllowed = 'move';
+        }
+        async function onKanbanDrop(event, newStatus) {
+            event.preventDefault();
+            if (!_draggedId) return;
+            const col = document.getElementById('kanban-' + newStatus);
+            if (col) col.classList.remove('drag-over');
+            await patchApplicationStatus(_draggedId, { status: newStatus });
+            _draggedId = null;
+            loadApplicants();
+        }
+        document.querySelectorAll('.kanban-col').forEach(col => {
+            col.addEventListener('dragenter', () => col.classList.add('drag-over'));
+            col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+        });
+
+        // ----- Applicant Detail Modal -----
+        async function openApplicantModal(id) {
+            const app = _atsAll.find(a => a.id === id);
+            if (!app) return;
+            _currentApplicant = app;
+
+            const name = app.name || `${app.first_name || ''} ${app.last_name || ''}`.trim() || 'Unknown';
+            const jobTitle = app.job_id ? (_jobMap[app.job_id] || 'Unknown Role') : 'General';
+
+            document.getElementById('modal-avatar').textContent = name.slice(0, 2).toUpperCase();
+            document.getElementById('modal-name').textContent = name;
+            document.getElementById('modal-email').textContent = app.email;
+
+            const badge = document.getElementById('modal-status-badge');
+            const s = (app.status || 'applied').toLowerCase();
+            badge.innerHTML = statusBadgeHTML(s);
+            badge.style.display = 'inline-flex';
+
+            // Detail grid
+            const fields = [
+                ['Phone', app.phone], ['Experience', app.applicant_experience],
+                ['Tech Stack', app.tech_stack], ['Current Salary', app.current_salary],
+                ['Expected Salary', app.expected_salary], ['Joining Date', app.joining_date],
+                ['Qualification', app.qualification], ['Gender', app.gender],
+                ['LinkedIn', app.linkedin ? `<a href="${app.linkedin}" target="_blank" style="color:var(--accent-green)">View Profile</a>` : '—'],
+                ['GitHub', app.projects_github ? `<a href="${app.projects_github}" target="_blank" style="color:var(--accent-green)">View</a>` : '—'],
+                ['Portfolio', app.portfolio ? `<a href="${app.portfolio}" target="_blank" style="color:var(--accent-green)">View</a>` : '—'],
+                ['Applied Role', jobTitle],
+            ];
+            document.getElementById('modal-info-grid').innerHTML = fields.map(([lbl, val]) =>
+                `<div class="detail-item">
+                    <div class="di-label">${lbl}</div>
+                    <div class="di-val">${val || '—'}</div>
+                </div>`
+            ).join('');
+
+            // Procedure checkboxes
+            document.getElementById('chk-verified').checked = !!app.is_verified;
+            document.getElementById('chk-tech').checked = !!app.technical_round;
+            document.getElementById('chk-hr').checked = !!app.hr_round;
+
+            // Resume — convert any link to an embeddable URL
+            const rawLink = app.resume_link || '';
+            let resumeUrl = '';
+            let embedUrl = '';
+
+            if (rawLink) {
+                // If it's a full URL already, use it; otherwise assume /uploads/ path on this server
+                resumeUrl = rawLink.startsWith('http') ? rawLink : `${API_BASE_URL}/uploads/${rawLink}`;
+
+                // === Google Drive embed conversion ===
+                // Handles:
+                //   https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+                //   https://drive.google.com/file/d/FILE_ID/edit
+                //   https://drive.google.com/open?id=FILE_ID
+                const gDriveMatch = resumeUrl.match(/drive\.google\.com\/file\/d\/([^/\?]+)/) ||
+                    resumeUrl.match(/drive\.google\.com\/open\?id=([^&]+)/);
+                if (gDriveMatch) {
+                    const fileId = gDriveMatch[1];
+                    embedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+                } else if (resumeUrl.match(/\.(pdf|docx?|pptx?)$/i)) {
+                    // For direct PDF/doc links — use Google Docs Viewer
+                    embedUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(resumeUrl)}&embedded=true`;
+                } else {
+                    embedUrl = resumeUrl;
+                }
+            }
+
+            const iframe = document.getElementById('modal-resume-iframe');
+            const fallback = document.getElementById('resume-fallback');
+
+            // Set the Download button to always open the original link
+            document.getElementById('modal-resume-link').href = resumeUrl || '#';
+            document.getElementById('resume-fallback-link').href = resumeUrl || '#';
+
+            if (embedUrl) {
+                iframe.src = embedUrl;
+                iframe.style.display = 'flex';
+                iframe.style.minHeight = '500px';
+                fallback.style.display = 'none';
+            } else {
+                iframe.src = '';
+                iframe.style.display = 'none';
+                fallback.style.display = 'block';
+                document.getElementById('resume-fallback-link').href = '#';
+            }
+
+            document.getElementById('applicant-modal').style.display = 'flex';
+        }
+
+        function closeApplicantModal() {
+            document.getElementById('applicant-modal').style.display = 'none';
+            _currentApplicant = null;
+        }
+
+        async function patchApplicant(field, value) {
+            if (!_currentApplicant) return;
+            await patchApplicationStatus(_currentApplicant.id, { [field]: value });
+            // update local state
+            const idx = _atsAll.findIndex(a => a.id === _currentApplicant.id);
+            if (idx >= 0) { _atsAll[idx][field] = value; _currentApplicant[field] = value; }
+        }
+
+        async function patchApplicationStatus(id, payload) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/applications/${id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) { const e = await res.json().catch(() => { }); console.error('Patch failed', e); }
+            } catch (err) { console.error('Patch error', err); }
+        }
+
+        async function deleteApplicant(id) {
+            if (!confirm('Delete this applicant? This cannot be undone.')) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/applicants/${id}`, {
+                    method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.ok || res.status === 204) {
+                    // Remove from local state immediately (no full reload needed)
+                    _atsAll = _atsAll.filter(a => a.id !== id);
+                    closeApplicantModal();
+                    filterApplicants();
+                    loadStats();
+                    // Show a brief toast
+                    const toast = document.createElement('div');
+                    toast.textContent = '✅ Applicant deleted';
+                    toast.style.cssText = 'position:fixed;bottom:2rem;right:2rem;background:#10b981;color:white;padding:0.75rem 1.5rem;border-radius:10px;z-index:99999;font-size:0.9rem;box-shadow:0 4px 20px rgba(0,0,0,0.3);';
+                    document.body.appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                } else {
+                    const err = await res.json().catch(() => ({}));
+                    const msg = err.detail || `Server error (${res.status}). Try restarting the backend server.`;
+                    alert('❌ Failed to delete: ' + msg);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('❌ Network error — is the backend server running on port 8003?');
+            }
+        }
+
+        function deleteApplicantFromModal() {
+            if (_currentApplicant) deleteApplicant(_currentApplicant.id);
+        }
+
+        async function updateApplicantStatus(id, newStatus) {
+            await patchApplicationStatus(id, { status: newStatus });
+            const idx = _atsAll.findIndex(a => a.id === id);
+            if (idx >= 0) _atsAll[idx].status = newStatus;
+            filterApplicants();
+        }
+
+        // ----- Bulk Actions -----
+        function toggleSelectAll(chk) {
+            _selectedIds.clear();
+            if (chk.checked) _atsFiltered.forEach(a => _selectedIds.add(a.id));
+            renderATSTable();
+            updateBulkToolbar();
+        }
+        function toggleRowSelect(id, chk) {
+            chk.checked ? _selectedIds.add(id) : _selectedIds.delete(id);
+            updateBulkToolbar();
+        }
+        function clearSelection() {
+            _selectedIds.clear();
+            document.getElementById('select-all-chk').checked = false;
+            renderATSTable();
+            updateBulkToolbar();
+        }
+        function updateBulkToolbar() {
+            const n = _selectedIds.size;
+            const toolbar = document.getElementById('bulk-toolbar');
+            toolbar.style.display = n > 0 ? 'flex' : 'none';
+            document.getElementById('bulk-count').textContent = `${n} selected`;
+        }
+        async function applyBulkStatus() {
+            const newStatus = document.getElementById('bulk-status-select').value;
+            if (!newStatus) return alert('Please choose a status to apply.');
+            const ids = [..._selectedIds];
+            await Promise.all(ids.map(id => patchApplicationStatus(id, { status: newStatus })));
+            ids.forEach(id => { const a = _atsAll.find(x => x.id === id); if (a) a.status = newStatus; });
+            clearSelection();
+            filterApplicants();
+        }
+
+        // ----- Email Composer -----
+        const EMAIL_TEMPLATES = {
+            schedule_interview: {
+                subject: 'Interview Invitation — {{job_title}} at Silo Fortune',
+                body: `Hi {{first_name}},\n\nThank you for applying for the {{job_title}} position at Silo Fortune!\n\nWe are pleased to invite you for an interview. Please let us know your availability for the coming week so we can schedule a convenient time.\n\nLooking forward to speaking with you.\n\nBest regards,\nSilo Fortune Hiring Team`
+            },
+            tech_round: {
+                subject: 'Technical Assessment — {{job_title}} at Silo Fortune',
+                body: `Hi {{first_name}},\n\nCongratulations! You have been shortlisted for the technical assessment round for the {{job_title}} position.\n\nWe will share the assessment details shortly. Please be prepared to demonstrate your skills in {{tech_stack}}.\n\nBest regards,\nSilo Fortune Hiring Team`
+            },
+            offer_letter: {
+                subject: '🎉 Offer Letter — {{job_title}} at Silo Fortune',
+                body: `Hi {{first_name}},\n\nWe are delighted to offer you the position of {{job_title}} at Silo Fortune!\n\nYour skills and experience impressed us greatly. The formal offer letter with compensation details will follow shortly.\n\nWelcome aboard!\n\nBest regards,\nSilo Fortune Hiring Team`
+            },
+            rejection: {
+                subject: 'Update on your application — {{job_title}} at Silo Fortune',
+                body: `Hi {{first_name}},\n\nThank you for your interest in the {{job_title}} role at Silo Fortune and for the time you invested in our process.\n\nAfter careful consideration, we have decided to move forward with other candidates whose experience more closely matches our current needs. We encourage you to apply for future openings that align with your skills.\n\nWe wish you all the best.\n\nBest regards,\nSilo Fortune Hiring Team`
+            },
+            request_docs: {
+                subject: 'Document Submission Required — {{job_title}} at Silo Fortune',
+                body: `Hi {{first_name}},\n\nAs part of the next step in our hiring process for the {{job_title}} role, we need the following documents:\n\n1. Government-issued ID (Aadhaar / Passport)\n2. Last 3 months' payslips\n3. Educational certificates\n4. Previous offer letters (if applicable)\n\nPlease send these to hr@silofortune.com at your earliest convenience.\n\nBest regards,\nSilo Fortune Hiring Team`
+            }
+        };
+
+        function openEmailComposer() {
+            if (!_currentApplicant) return;
+            const app = _currentApplicant;
+            const name = app.name || app.first_name || 'Candidate';
+            const job = app.job_id ? (_jobMap[app.job_id] || 'the applied role') : 'the applied role';
+            document.getElementById('email-to').value = app.email;
+            document.getElementById('email-template').value = '';
+            document.getElementById('email-subject').value = '';
+            document.getElementById('email-body').value = '';
+            document.getElementById('email-composer').style.display = 'flex';
+        }
+
+        function closeEmailComposer() {
+            document.getElementById('email-composer').style.display = 'none';
+        }
+
+        function applyEmailTemplate() {
+            const key = document.getElementById('email-template').value;
+            if (!key || !EMAIL_TEMPLATES[key]) return;
+            const app = _currentApplicant;
+            const firstName = (app?.first_name || app?.name?.split(' ')[0] || 'Candidate');
+            const jobTitle = app?.job_id ? (_jobMap[app.job_id] || 'the applied role') : 'the applied role';
+            const techStack = app?.tech_stack || 'relevant technologies';
+
+            const tpl = EMAIL_TEMPLATES[key];
+            const fill = s => s
+                .replace(/{{first_name}}/g, firstName)
+                .replace(/{{job_title}}/g, jobTitle)
+                .replace(/{{tech_stack}}/g, techStack);
+
+            document.getElementById('email-subject').value = fill(tpl.subject);
+            document.getElementById('email-body').value = fill(tpl.body);
+        }
+
+        function openInMailClient() {
+            const to = document.getElementById('email-to').value;
+            const subject = document.getElementById('email-subject').value;
+            const body = document.getElementById('email-body').value;
+            window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // Legacy compatibility
+        function emailApplicant(name, email, jobTitle, status) {
+            openEmailComposer();
+        }
+
+        // Initialize User Info from JWT
+        function initUserInfo() {
+            const token = localStorage.getItem('access_token');
+            if (!token) return;
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const fullName = payload.full_name || "Administrator";
+                document.getElementById('userFullName').textContent = fullName;
+                document.getElementById('userInitials').textContent = fullName.charAt(0).toUpperCase();
+            } catch (e) {
+                console.error("Error setting user info", e);
+                document.getElementById('userFullName').textContent = "Administrator";
+                document.getElementById('userInitials').textContent = "A";
+            }
+        }
+
+        // Initial Load
+        initUserInfo();
+        loadStats();
+        // pre-load active section data if needed, or wait for click
+        // But dashboard starts at overview, so loadStats is enough.
+    </script>
+</body>
+
+</html>

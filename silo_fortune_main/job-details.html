@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | Silo Fortune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            /* Light background for contrast */
+        }
+
+        .navbar {
+            flex-shrink: 0;
+        }
+
+        .job-detail-wrapper {
+            flex: 1;
+            /* Pushes footer down */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            /* Aligns to top checking margin */
+            padding-top: 120px;
+            /* Clear fixed header */
+            padding-bottom: 4rem;
+        }
+
+        .job-detail-container {
+            max-width: 900px;
+            width: 90%;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 16px;
+            /* Explicit radius */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            /* Softer shadow */
+            position: relative;
+        }
+
+        .back-nav {
+            width: 90%;
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .back-btn:hover {
+            color: var(--color-primary);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .job-title-large {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .job-meta-large {
+            display: flex;
+            gap: 2rem;
+            color: var(--color-gray-600);
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-description-full {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--color-text);
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .apply-section {
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+        }
+
+        .footer {
+            margin-top: auto;
+            /* Double insurance for footer bottom */
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/silo_logo.png" alt="Silo Fortune Logo"
+                    style="height: 50px; width: auto; object-fit: contain;">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="https://careers.silofortune.com" class="nav-link">Back to Careers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="job-detail-wrapper">
+        <div class="back-nav">
+            <a href="https://careers.silofortune.com" class="back-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Jobs
+            </a>
+        </div>
+
+        <div class="job-detail-container">
+            <div id="loading" style="text-align: center; padding: 2rem;">Loading details...</div>
+            <div id="jobContent" style="display: none;">
+                <div class="job-header">
+                    <h1 class="job-title-large" id="detailTitle">Job Title</h1>
+                    <div class="job-meta-large">
+                        <span id="detailLocation">📍 Location</span>
+                        <span id="detailType">💼 Type</span>
+                        <span id="detailSalary">💰 Salary</span>
+                    </div>
+                </div>
+
+                <div class="job-description-full" id="detailDescription">
+                    <!-- Description goes here -->
+                </div>
+
+                <div class="apply-section">
+                    <a href="#" id="applyButton" class="btn btn-primary btn-large">Apply Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-copyright" style="text-align: center;">© 2026 Silo Fortune Pvt Ltd.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=8"></script>
+</body>
+
+</html>

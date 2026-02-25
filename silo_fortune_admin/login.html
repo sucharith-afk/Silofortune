@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal — Silo Fortune</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --sf-green: #10b981;
+            --sf-green-dark: #059669;
+            --sf-gold: #fbbf24;
+            --sf-dark: #0f172a;
+            --sf-dark2: #1e293b;
+            --sf-border: rgba(255, 255, 255, 0.1);
+            --sf-glass: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--sf-dark);
+            overflow: hidden;
+        }
+
+        /* ===================== LEFT PANEL — Interactive ===================== */
+        .login-left {
+            flex: 1.2;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d1b2a 0%, #0f2a1a 50%, #0d1b2a 100%);
+        }
+
+        /* Animated blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            animation: blobFloat linear infinite;
+        }
+
+        .blob-1 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, #10b981, #059669);
+            top: -80px;
+            left: -80px;
+            animation-duration: 14s;
+        }
+
+        .blob-2 {
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, #fbbf24, #f59e0b);
+            bottom: -60px;
+            right: -60px;
+            animation-duration: 18s;
+            animation-direction: reverse;
+        }
+
+        .blob-3 {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #3b82f6, #1d4ed8);
+            top: 40%;
+            left: 30%;
+            animation-duration: 22s;
+        }
+
+        .blob-4 {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, #10b981, #065f46);
+            bottom: 20%;
+            left: 10%;
+            animation-duration: 16s;
+        }
+
+        @keyframes blobFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(40px, -30px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-20px, 30px) scale(0.97);
+            }
+
+            75% {
+                transform: translate(30px, 20px) scale(1.03);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        /* Liquid glass orbits */
+        .orbit-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            animation: orbitSpin linear infinite;
+        }
+
+        .orbit-1 {
+            width: 420px;
+            height: 420px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 30s;
+        }
+
+        .orbit-2 {
+            width: 600px;
+            height: 600px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 45s;
+            animation-direction: reverse;
+            border-color: rgba(251, 191, 36, 0.12);
+        }
+
+        .orbit-3 {
+            width: 280px;
+            height: 280px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 20s;
+            border-color: rgba(59, 130, 246, 0.15);
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--sf-green);
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 12px 4px rgba(16, 185, 129, 0.6);
+        }
+
+        .orbit-2 .orbit-dot {
+            background: var(--sf-gold);
+            box-shadow: 0 0 12px 4px rgba(251, 191, 36, 0.5);
+        }
+
+        .orbit-3 .orbit-dot {
+            background: #60a5fa;
+            box-shadow: 0 0 10px 3px rgba(96, 165, 250, 0.6);
+        }
+
+        @keyframes orbitSpin {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Grid mesh overlay */
+        .grid-mesh {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Floating data particles */
+        .particles-canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        /* Central brand area */
+        .brand-center {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        .brand-shield {
+            width: 96px;
+            height: 96px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow:
+                0 0 40px rgba(16, 185, 129, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: shieldPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 70px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        .brand-center h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #a7f3d0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-center p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Live status bar */
+        .status-bar {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1.5rem;
+            z-index: 10;
+        }
+
+        .status-pill {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 999px;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--sf-green);
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ===================== RIGHT PANEL — Login Form ===================== */
+        .login-right {
+            width: 480px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            background: rgba(15, 23, 42, 0.85);
+            border-left: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+        }
+
+        .login-card {
+            width: 100%;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-logo img {
+            height: 44px;
+            width: auto;
+            filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.3));
+        }
+
+        .login-logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .login-logo-text span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--sf-green);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .login-heading {
+            margin-bottom: 0.5rem;
+        }
+
+        .login-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .login-heading p {
+            margin-top: 0.35rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .login-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 1.5rem 0;
+        }
+
+        /* Form fields */
+        .field-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .field-input::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .field-input:focus {
+            border-color: var(--sf-green);
+            background: rgba(16, 185, 129, 0.06);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .btn-login-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 28px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-login-submit:hover::after {
+            opacity: 1;
+        }
+
+        .btn-login-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .login-error {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            color: #fca5a5;
+            margin-top: 1rem;
+        }
+
+        .login-footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow: auto;
+            }
+
+            .login-left {
+                flex: none;
+                height: 200px;
+            }
+
+            .login-right {
+                width: 100%;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LEFT: Interactive animated panel -->
+    <div class="login-left">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+
+        <div class="grid-mesh"></div>
+
+        <div class="orbit-ring orbit-1">
+            <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit-ring orbit-2">
+            <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit-ring orbit-3">
+            <div class="orbit-dot"></div>
+        </div>
+
+        <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+        <div class="brand-center">
+            <div class="brand-shield">🛡️</div>
+            <h1>Admin Portal</h1>
+            <p>Silo Fortune · Secure Access</p>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-pill">
+                <div class="status-dot"></div>
+                API Online
+            </div>
+            <div class="status-pill">
+                <div class="status-dot" style="background: var(--sf-gold);"></div>
+                Port 8003
+            </div>
+            <div class="status-pill">
+                <div class="status-dot" style="background: #60a5fa; animation-delay: 1s;"></div>
+                DB Connected
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Login Form -->
+    <div class="login-right">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="assets/silo_logo.png" alt="Silo Fortune Logo">
+                <div class="login-logo-text">
+                    Silo Fortune
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <h2>Welcome back</h2>
+                <p>Sign in to access the admin dashboard</p>
+            </div>
+
+            <div class="login-divider"></div>
+
+            <form id="loginForm" onsubmit="handleAdminLogin(event)">
+                <div class="field-group">
+                    <label class="field-label" for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="field-input" placeholder="admin@silofortune.com"
+                        autocomplete="username" required>
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="field-input" placeholder="••••••••••"
+                        autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn-login-submit" id="loginBtn">
+                    Sign In to Dashboard
+                </button>
+            </form>
+
+            <div class="login-error" id="loginError"></div>
+
+            <div class="login-footer">
+                Access is restricted to authorised personnel only.<br>
+                Contact your Super Admin to request access.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ====== Particles Canvas ====== */
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = Array.from({ length: 55 }, () => ({
+            x: Math.random() * 1000,
+            y: Math.random() * 1000,
+            r: Math.random() * 1.8 + 0.4,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            alpha: Math.random() * 0.5 + 0.15,
+            color: ['10,185,129', '251,191,36', '96,165,250'][Math.floor(Math.random() * 3)]
+        }));
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const W = canvas.width, H = canvas.height;
+
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+                if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                ctx.fill();
+            });
+
+            // Draw connecting lines
+            particles.forEach((a, i) => {
+                particles.slice(i + 1).forEach(b => {
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.strokeStyle = `rgba(16,185,129,${0.06 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                });
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+
+        /* ====== Admin Login Handler ====== */
+        const ADMIN_API = window.location.origin;
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errEl = document.getElementById('loginError');
+            errEl.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Signing in…';
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const body = new URLSearchParams();
+            body.append('username', email);
+            body.append('password', password);
+
+            try {
+                const res = await fetch(`${ADMIN_API}/auth/token`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body
+                });
+
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.detail || 'Invalid credentials');
+                }
+
+                const { access_token } = await res.json();
+                const payload = JSON.parse(atob(access_token.split('.')[1]));
+                const role = payload.role;
+
+                if (role === 'admin' || role === 'super_admin') {
+                    localStorage.setItem('access_token', access_token);
+                    localStorage.setItem('role', role);
+                    window.location.href = '/admin/dashboard.html';
+                } else {
+                    throw new Error('Access denied. Admin credentials required.');
+                }
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Sign In to Dashboard';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply – Silo Fortune Careers</title>
+    <meta name="description" content="Submit your application for a position at Silo Fortune." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <a href="https://silofortune.com" class="nav-back-btn" title="Back to main site">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                silofortune.com
+            </a>
+            <a href="index.html" class="navbar-brand">
+                🌾 Silo Fortune <span class="brand-dot">·</span><span class="brand-sub">Careers</span>
+            </a>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Open Positions</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li id="authNavItem"><a href="login.html" class="nav-btn">Login</a></li>
+        </ul>
+        <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div style="padding-top: var(--nav-h); min-height: 100vh; background: var(--gray-50);">
+        <div class="apply-wrapper" id="applyWrapper" style="padding-top: 2.5rem;">
+
+            <!-- JOB DETAIL SIDEBAR -->
+            <div class="job-detail-card" id="jobDetailCard">
+                <div class="job-detail-card-icon">💼</div>
+                <h2 id="sidebarJobTitle">Loading…</h2>
+
+                <div class="job-detail-item">
+                    <span class="di-icon">🏢</span>
+                    <span id="sidebarDept">—</span>
+                </div>
+                <div class="job-detail-item">
+                    <span class="di-icon">📋</span>
+                    <span id="sidebarType">—</span>
+                </div>
+                <div class="job-detail-item">
+                    <span class="di-icon">💰</span>
+                    <span id="sidebarSalary">—</span>
+                </div>
+                <div class="job-detail-item">
+                    <span class="di-icon">📍</span>
+                    <span id="sidebarLocation">—</span>
+                </div>
+
+                <div class="job-detail-desc-box" id="sidebarDescBox" style="display:none;">
+                    <p id="sidebarDesc" style="font-size:0.84rem; color:var(--gray-600); line-height:1.7;"></p>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <a href="jobs.html" class="back-link">← Back to Jobs</a>
+                </div>
+            </div>
+
+            <!-- APPLICATION FORM -->
+            <div class="apply-form-card">
+                <h2>📝 Submit Your Application</h2>
+
+                <form id="applicationForm" enctype="multipart/form-data">
+                    <input type="hidden" id="jobIdInput" name="jobId" />
+
+                    <div class="form-grid">
+                        <!-- Personal Information -->
+                        <div class="form-section-title">Personal Information</div>
+
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="req">*</span></label>
+                            <input type="text" name="first_name" class="form-input" required placeholder="John" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="req">*</span></label>
+                            <input type="text" name="last_name" class="form-input" required placeholder="Doe" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="req">*</span></label>
+                            <input type="email" name="email" class="form-input" required
+                                placeholder="john@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="req">*</span></label>
+                            <input type="tel" name="phone" class="form-input" required placeholder="+91 98765 43210" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City / Location <span class="req">*</span></label>
+                            <input type="text" name="location" class="form-input" required placeholder="Bengaluru" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode</label>
+                            <input type="text" name="pincode" class="form-input" placeholder="560001" />
+                        </div>
+
+                        <!-- Professional Details -->
+                        <div class="form-section-title">Professional Details</div>
+
+                        <div class="form-group">
+                            <label class="form-label">Qualification</label>
+                            <select name="qualification" class="form-select">
+                                <option value="">Select…</option>
+                                <option>10th Pass</option>
+                                <option>12th Pass</option>
+                                <option>Diploma</option>
+                                <option>B.E/B.Tech</option>
+                                <option>BCA/BSc (CS)</option>
+                                <option>MBA</option>
+                                <option>M.Tech/MCA</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                                <option value="">Select…</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Non-binary</option>
+                                <option>Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Experience Level</label>
+                            <select name="applicant_experience" class="form-select">
+                                <option value="">Select…</option>
+                                <option>Fresher</option>
+                                <option>Junior</option>
+                                <option>Mid-Level</option>
+                                <option>Senior</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tech Stack (if applicable)</label>
+                            <input type="text" name="tech_stack" class="form-input"
+                                placeholder="React, Python, Node.js…" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Current Salary (₹ LPA)</label>
+                            <input type="text" name="current_salary" class="form-input" placeholder="e.g. 6 LPA" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Expected Salary (₹ LPA)</label>
+                            <input type="text" name="expected_salary" class="form-input" placeholder="e.g. 9 LPA" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Available Joining Date</label>
+                            <input type="date" name="joining_date" class="form-input" />
+                        </div>
+                        <div class="form-group">
+                            <!-- spacer -->
+                        </div>
+
+                        <!-- Links & Portfolio -->
+                        <div class="form-section-title">Links &amp; Portfolio</div>
+
+                        <div class="form-group">
+                            <label class="form-label">LinkedIn Profile</label>
+                            <input type="url" name="linkedin" class="form-input"
+                                placeholder="https://linkedin.com/in/…" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Portfolio / Website</label>
+                            <input type="url" name="portfolio" class="form-input" placeholder="https://yoursite.com" />
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label">GitHub / Projects</label>
+                            <input type="url" name="projects_github" class="form-input"
+                                placeholder="https://github.com/…" />
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label">Address</label>
+                            <textarea name="address" class="form-textarea" rows="2"
+                                placeholder="Street, City, State, PIN"></textarea>
+                        </div>
+
+                        <!-- Documents -->
+                        <div class="form-section-title">Documents</div>
+
+                        <div class="form-group">
+                            <label class="form-label">Resume (PDF only) <span class="req">*</span></label>
+                            <div class="file-upload-wrap" id="resumeWrap">
+                                <div class="file-upload-icon">📄</div>
+                                <div class="file-upload-text"><strong>Click to upload</strong> or drag & drop</div>
+                                <div style="font-size:0.75rem; color:var(--gray-400); margin-top:0.25rem;">PDF only, max
+                                    10MB</div>
+                                <input type="file" name="resume" accept=".pdf" required id="resumeInput"
+                                    onchange="updateFileLabel('resumeWrap', this)" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cover Letter (optional)</label>
+                            <div class="file-upload-wrap" id="coverWrap">
+                                <div class="file-upload-icon">📎</div>
+                                <div class="file-upload-text"><strong>Click to upload</strong></div>
+                                <div style="font-size:0.75rem; color:var(--gray-400); margin-top:0.25rem;">PDF, DOC,
+                                    DOCX</div>
+                                <input type="file" name="cover_letter" accept=".pdf,.doc,.docx" id="coverInput"
+                                    onchange="updateFileLabel('coverWrap', this)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Submit Application →</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Silo Fortune Pvt Ltd. All rights reserved.</p>
+    </footer>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="careers.js"></script>
+    <script>
+        // Read URL params
+        const params = new URLSearchParams(window.location.search);
+        const jobId = params.get('job_id');
+        const titleParam = params.get('title');
+        const deptParam = params.get('dept');
+        const typeParam = params.get('type');
+
+        if (jobId) document.getElementById('jobIdInput').value = jobId;
+        if (titleParam) document.getElementById('sidebarJobTitle').textContent = decodeURIComponent(titleParam);
+        if (deptParam) document.getElementById('sidebarDept').textContent = decodeURIComponent(deptParam);
+        if (typeParam) document.getElementById('sidebarType').textContent = decodeURIComponent(typeParam);
+
+        // Fetch full details
+        if (jobId) {
+            fetch(`${API_BASE_URL}/api/jobs/${jobId}`)
+                .then(r => r.json())
+                .then(job => {
+                    document.getElementById('sidebarJobTitle').textContent = job.title || '—';
+                    document.getElementById('sidebarDept').textContent = job.department || '—';
+                    document.getElementById('sidebarType').textContent = job.type || '—';
+                    document.getElementById('sidebarSalary').textContent = job.salary_range || '—';
+                    document.getElementById('sidebarLocation').textContent = job.location || '—';
+                    if (job.description) {
+                        document.getElementById('sidebarDesc').textContent = job.description;
+                        document.getElementById('sidebarDescBox').style.display = 'block';
+                    }
+                })
+                .catch(() => { });
+        }
+
+        // File label helper
+        function updateFileLabel(wrapId, input) {
+            const wrap = document.getElementById(wrapId);
+            const textEl = wrap.querySelector('.file-upload-text');
+            if (input.files && input.files[0]) {
+                textEl.innerHTML = `<strong>${input.files[0].name}</strong>`;
+                wrap.style.borderColor = 'var(--primary)';
+                wrap.style.background = 'var(--primary-glow)';
+            }
+        }
+
+        // Form submit
+        document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting…';
+
+            const formData = new FormData(e.target);
+            const resumeFile = formData.get('resume');
+            if (resumeFile && resumeFile.size > 0 && resumeFile.type !== 'application/pdf') {
+                showToast('Please upload a PDF file for your resume.', 'error');
+                btn.disabled = false;
+                btn.textContent = 'Submit Application →';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/apply`, {
+                    method: 'POST',
+                    body: formData
+                });
+                if (res.ok) {
+                    showToast("Application submitted successfully! We'll be in touch soon. 🎉", 'success', 5000);
+                    e.target.reset();
+                    // reset file wrap styles
+                    ['resumeWrap', 'coverWrap'].forEach(id => {
+                        const w = document.getElementById(id);
+                        if (w) {
+                            w.style.borderColor = '';
+                            w.style.background = '';
+                        }
+                    });
+                    setTimeout(() => window.location.href = 'jobs.html', 3000);
+                } else {
+                    const data = await res.json();
+                    const msg = typeof data.detail === 'string' ? data.detail : 'Submission failed. Please try again.';
+                    showToast(msg, 'error');
+                }
+            } catch (err) {
+                showToast('Server error. Please try again later.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Submit Application →';
+            }
+        });
+    </script>
+</body>
+
+</html>

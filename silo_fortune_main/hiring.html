@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Silo Fortune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/silo_logo.png" alt="Silo Fortune Logo"
+                    style="height: 50px; width: auto; object-fit: contain;">
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="marketing.html" class="nav-link">Marketing</a></li>
+                <li><a href="developers.html" class="nav-link">Developers</a></li>
+                <li><a href="blogs.html" class="nav-link">Blogs</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="https://careers.silofortune.com" class="nav-link active">Careers</a></li>
+                <li><a href="founders.html" class="nav-link">About Us</a></li>
+            </ul>
+                        <a href="https://careers.silofortune.com" class="nav-careers-pill" target="_blank" rel="noopener">CAREERS</a>
+            <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-title">Join Our Team</h1>
+            <p class="page-description">Build the future of agriculture with us. Explore exciting career opportunities.
+            </p>
+        </div>
+    </header>
+
+    <section style="background: var(--color-white);">
+        <div class="section-header">
+            <span class="section-badge">Why Join Us</span>
+            <h2 class="section-title">Life at Silo Fortune</h2>
+            <p class="section-description">We're building something meaningful that impacts millions of farmers.</p>
+        </div>
+        <div class="features-grid">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3 class="card-title">Impactful Work</h3>
+                <p class="card-text">Your work directly helps Indian farmers improve their livelihoods.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h3 class="card-title">Flexible Work</h3>
+                <p class="card-text">Remote-friendly policies with flexible working hours.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3 class="card-title">Growth</h3>
+                <p class="card-text">Learning budgets, mentorship, and clear career progression paths.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--color-light); padding: 4rem 1rem;" id="jobs-section">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header" style="text-align: center;">
+                <h2 class="section-title">Open Positions</h2>
+                <p class="section-description">Browse our current openings and find where you belong.</p>
+            </div>
+
+            <div style="margin: 2rem auto; max-width: 600px; display: flex; gap: 1rem;">
+                <input type="text" id="publicJobSearch" placeholder="Search jobs by title or location..."
+                    style="flex: 1; padding: 0.8rem 1rem; border: 1px solid var(--glass-border); border-radius: 8px; font-family: inherit;">
+                <select id="publicJobType"
+                    style="padding: 0.8rem 1rem; border: 1px solid var(--glass-border); border-radius: 8px; font-family: inherit; background: white;">
+                    <option value="All">All Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                </select>
+            </div>
+
+            <div id="public-jobs-container" class="grid-container"
+                style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem;">
+                <!-- Filled via JS -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/silo_logo.png" alt="Silo Fortune Logo"
+                            style="height: 60px; width: auto; object-fit: contain; background: white; padding: 5px; border-radius: 8px;">
+                    </div>
+                    <p class="footer-tagline">Revolutionizing dairy and agriculture in India.</p>
+                    <div class="footer-contact" style="margin-top: 1.5rem;">
+                        <h5 style="color: var(--color-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Get in touch
+                        </h5>
+                        <p style="margin-bottom: 0.25rem;"><a href="mailto:info@silofortune.com"
+                                style="color: inherit; text-decoration: none;">info@silofortune.com</a></p>
+                        <p style="margin-bottom: 0.25rem;"><a href="tel:18004197848"
+                                style="color: inherit; text-decoration: none;">1800-419-7848</a></p>
+                        <p style="opacity: 0.8; line-height: 1.5;">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Silo+Fortune+Pvt+Ltd+2nd+Floor+558+9th+Cross+Rd+3rd+Phase+J.P.Nagar+Bengaluru+Karnataka+560025"
+                                target="_blank" style="color: inherit; text-decoration: none;">
+                                2nd Floor, 558, 9th Cross Rd,<br>3rd Phase, J. P. Nagar,<br>Bengaluru, Karnataka 560025
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="marketing.html">Marketing</a></li>
+                        <li><a href="developers.html">Developers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="founders.html">About Us</a></li>
+                        <li><a href="https://careers.silofortune.com">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Gau Sampurna</a></li>
+                        <li><a href="#">AI Health Scanner</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2026 Silo Fortune Pvt Ltd. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/gausampurna.kannada" class="social-link" target="_blank"
+                        aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                            <path
+                                d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.15 5.96C15.21 5.96 16.12 6.04 16.12 6.04V8.51H15.01C13.77 8.51 13.38 9.28 13.38 10.07V12.06H16.16L15.72 14.96H13.38V21.96C18.16 21.21 21.82 17.06 21.82 12.06C21.82 6.53 17.32 2.04 12 2.04Z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/gausampurnaenglish/" class="social-link" target="_blank"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                            <path
+                                d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2ZM7.6 4C5.6 4 4 5.6 4 7.6V16.4C4 18.4 5.6 20 7.6 20H16.4C18.4 20 20 18.4 20 16.4V7.6C20 5.6 18.4 4 16.4 4H7.6ZM12 7C14.8 7 17 9.2 17 12C17 14.8 14.8 17 12 17C9.2 17 7 14.8 7 12C7 9.2 9.2 7 12 7ZM12 9C10.3 9 9 10.3 9 12C9 13.7 10.3 15 12 15C13.7 15 15 13.7 15 12C15 10.3 13.7 9 12 9ZM17.25 5.5C17.94 5.5 18.5 6.06 18.5 6.75C18.5 7.44 17.94 8 17.25 8C16.56 8 16 7.44 16 6.75C16 6.06 16.56 5.5 17.25 5.5Z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/silofortunepvtltd/" class="social-link" target="_blank"
+                        aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                            <path
+                                d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                        </svg>
+                    </a>
+                    <a href="https://twitter.com/" class="social-link" target="_blank" aria-label="X (Twitter)">
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                            <path
+                                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@gausampurnaenglish-z2b/videos" class="social-link" target="_blank"
+                        aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: currentColor;">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.498-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js?v=8"></script>
+</body>
+
+</html>
